@@ -1,0 +1,4 @@
+#!/bin/bash
+# macOS shim: ignore "-c <cpus>" and exec the rest (no core pinning on macOS).
+if [ "$1" = "-c" ]; then shift 2; fi
+exec "$@"

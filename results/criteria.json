@@ -1,0 +1,28 @@
+{
+ "exp001_criteria": {
+  "deque:peak_rss_mb": {
+   "main_median": 276.9,
+   "incremental_median": 2871.9,
+   "ratio_inc_over_main": 10.371614301191768,
+   "threshold": 2.0,
+   "pass": true
+  },
+  "bigbuffers 200KB:peak_rss_mb": {
+   "main_median": 225.125,
+   "incremental_median": 2156.9375,
+   "ratio_inc_over_main": 9.58106607440311,
+   "threshold": 2.0,
+   "pass": true
+  },
+  "migrations:peak_rss_mb": {
+   "main_median": 288.0,
+   "incremental_median": 579.1,
+   "ratio_inc_over_main": 2.010763888888889,
+   "threshold": 1.5,
+   "pass": true
+  }
+ },
+ "exp001_passed_count": 3,
+ "exp001_verdict": "CONFIRMED",
+ "table_lines": 48
+}

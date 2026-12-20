@@ -1,0 +1,2693 @@
+{
+ "main": {
+  "gen_frag sparse": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 26.560666666666666,
+    "min": 23.214,
+    "max": 28.307,
+    "median": 28.161,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 0.9313333333333333,
+    "min": 0.91,
+    "max": 0.952,
+    "median": 0.932,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 11,
+    "min": 11,
+    "max": 11,
+    "median": 11,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 2878,
+    "min": 2878,
+    "max": 2878,
+    "median": 2878,
+    "n": 3
+   },
+   "collected": {
+    "mean": 5700050,
+    "min": 5700050,
+    "max": 5700050,
+    "median": 5700050,
+    "n": 3
+   },
+   "final_rss_mb": {
+    "mean": 52.666666666666664,
+    "min": 52,
+    "max": 54,
+    "median": 52,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 0.6338,
+    "min": 0.6112,
+    "max": 0.6541,
+    "median": 0.6361,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 1.04,
+    "min": 1.02,
+    "max": 1.05,
+    "median": 1.05,
+    "n": 3
+   }
+  },
+  "gen_frag churn": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 387.493,
+    "min": 318.12,
+    "max": 427.845,
+    "median": 416.514,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 8.456,
+    "min": 7.914,
+    "max": 9.284,
+    "median": 8.17,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 25,
+    "min": 25,
+    "max": 25,
+    "median": 25,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 3166,
+    "min": 3166,
+    "max": 3166,
+    "median": 3166,
+    "n": 3
+   },
+   "collected": {
+    "mean": 6000052,
+    "min": 6000052,
+    "max": 6000052,
+    "median": 6000052,
+    "n": 3
+   },
+   "final_rss_mb": {
+    "mean": 108.66666666666667,
+    "min": 108,
+    "max": 109,
+    "median": 109,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 7.084933333333333,
+    "min": 6.63,
+    "max": 7.8019,
+    "median": 6.8229,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 8.796666666666667,
+    "min": 8.24,
+    "max": 9.66,
+    "median": 8.49,
+    "n": 3
+   }
+  },
+  "gen_frag churn acyclic": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 414.00966666666665,
+    "min": 382.678,
+    "max": 436.419,
+    "median": 422.932,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 5.322666666666667,
+    "min": 4.974,
+    "max": 5.954,
+    "median": 5.04,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 6,
+    "min": 6,
+    "max": 6,
+    "median": 6,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 674,
+    "min": 674,
+    "max": 674,
+    "median": 674,
+    "n": 3
+   },
+   "collected": {
+    "mean": 960182,
+    "min": 960182,
+    "max": 960182,
+    "median": 960182,
+    "n": 3
+   },
+   "final_rss_mb": {
+    "mean": 107,
+    "min": 107,
+    "max": 107,
+    "median": 107,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 3.1193666666666666,
+    "min": 2.8847,
+    "max": 3.5352,
+    "median": 2.9382,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 5.443333333333333,
+    "min": 5.09,
+    "max": 6.09,
+    "median": 5.15,
+    "n": 3
+   }
+  },
+  "bigcollect": {
+   "runs": 3,
+   "final_collect_ms": {
+    "mean": 193.7,
+    "min": 182.1,
+    "max": 201.7,
+    "median": 197.3,
+    "n": 3
+   },
+   "rss_before_mb": {
+    "mean": 295,
+    "min": 295,
+    "max": 295,
+    "median": 295,
+    "n": 3
+   },
+   "rss_after_mb": {
+    "mean": 295,
+    "min": 295,
+    "max": 295,
+    "median": 295,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.9133333333333333,
+    "min": 0.87,
+    "max": 0.94,
+    "median": 0.93,
+    "n": 3
+   }
+  },
+  "container": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 89.81266666666667,
+    "min": 86.522,
+    "max": 91.677,
+    "median": 91.239,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 8,
+    "min": 8,
+    "max": 8,
+    "median": 8,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 1492,
+    "min": 1492,
+    "max": 1492,
+    "median": 1492,
+    "n": 3
+   },
+   "collected": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 0.4885333333333333,
+    "min": 0.4649,
+    "max": 0.5029,
+    "median": 0.4978,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.9133333333333333,
+    "min": 0.87,
+    "max": 0.94,
+    "median": 0.93,
+    "n": 3
+   }
+  },
+  "doctree": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 1178.0333333333333,
+    "min": 1175.7,
+    "max": 1179.3,
+    "median": 1179.1,
+    "n": 3
+   },
+   "gc_max_ms": {
+    "mean": 1027.7166666666667,
+    "min": 999.93,
+    "max": 1080.54,
+    "median": 1002.68,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 8.948666666666666,
+    "min": 8.557,
+    "max": 9.306,
+    "median": 8.983,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 14,
+    "min": 14,
+    "max": 14,
+    "median": 14,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 5989,
+    "min": 5988,
+    "max": 5990,
+    "median": 5989,
+    "n": 3
+   },
+   "collected": {
+    "mean": 1133684.6666666667,
+    "min": 1133537,
+    "max": 1133974,
+    "median": 1133543,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 5.588333333333334,
+    "min": 5.362,
+    "max": 5.753,
+    "median": 5.65,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 12.606666666666667,
+    "min": 12.19,
+    "max": 12.97,
+    "median": 12.66,
+    "n": 3
+   }
+  },
+  "migrations": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 287.93333333333334,
+    "min": 287.8,
+    "max": 288.0,
+    "median": 288.0,
+    "n": 3
+   },
+   "backlog_max": {
+    "mean": 11,
+    "min": 11,
+    "max": 11,
+    "median": 11,
+    "n": 3
+   },
+   "gc_max_ms": {
+    "mean": 239.15,
+    "min": 229.25,
+    "max": 248.65,
+    "median": 239.55,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 10.408666666666667,
+    "min": 9.66,
+    "max": 10.96,
+    "median": 10.606,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 38,
+    "min": 38,
+    "max": 38,
+    "median": 38,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 7065.666666666667,
+    "min": 7065,
+    "max": 7066,
+    "median": 7066,
+    "n": 3
+   },
+   "collected": {
+    "mean": 11394706,
+    "min": 11394706,
+    "max": 11394706,
+    "median": 11394706,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 8.129999999999999,
+    "min": 7.565,
+    "max": 8.575,
+    "median": 8.25,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 10.716666666666667,
+    "min": 9.96,
+    "max": 11.29,
+    "median": 10.9,
+    "n": 3
+   }
+  },
+  "deque": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 277.0,
+    "min": 276.9,
+    "max": 277.2,
+    "median": 276.9,
+    "n": 3
+   },
+   "backlog_max": {
+    "mean": 22869.333333333332,
+    "min": 22818,
+    "max": 22910,
+    "median": 22880,
+    "n": 3
+   },
+   "gc_max_ms": {
+    "mean": 6.066666666666666,
+    "min": 4.85,
+    "max": 8.43,
+    "median": 4.92,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 1.0183333333333333,
+    "min": 0.957,
+    "max": 1.132,
+    "median": 0.966,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 5,
+    "min": 5,
+    "max": 5,
+    "median": 5,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 748,
+    "min": 748,
+    "max": 748,
+    "median": 748,
+    "n": 3
+   },
+   "collected": {
+    "mean": 1481538.3333333333,
+    "min": 1480575,
+    "max": 1482020,
+    "median": 1482020,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 0.253,
+    "min": 0.229,
+    "max": 0.293,
+    "median": 0.237,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 1.0733333333333333,
+    "min": 1.01,
+    "max": 1.19,
+    "median": 1.02,
+    "n": 3
+   }
+  },
+  "bigbuffers 200KB": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 232.234375,
+    "min": 224.859375,
+    "max": 246.71875,
+    "median": 225.125,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 1.0853886681919296,
+    "min": 0.8264170028269291,
+    "max": 1.5947079518809915,
+    "median": 0.8350410498678684,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 0.03939883298395822,
+    "min": 0.0361415829975158,
+    "max": 0.04487566597526893,
+    "median": 0.037179249979089946,
+    "n": 3
+   },
+   "mb_per_collection": {
+    "mean": 181.8181818181818,
+    "min": 181.8181818181818,
+    "max": 181.8181818181818,
+    "median": 181.8181818181818,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.07,
+    "min": 0.06,
+    "max": 0.08,
+    "median": 0.07,
+    "n": 3
+   }
+  },
+  "bigbuffers 4MB": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 1552.3020833333333,
+    "min": 1175.0625,
+    "max": 1800.265625,
+    "median": 1681.578125,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 0.19074997787053385,
+    "min": 0.1616669469512999,
+    "max": 0.2269999822601676,
+    "median": 0.1835830044001341,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 0.2277261663111858,
+    "min": 0.18927779194200411,
+    "max": 0.2495806660153903,
+    "median": 0.244320040976163,
+    "n": 3
+   },
+   "mb_per_collection": {
+    "mean": 2000.0,
+    "min": 2000.0,
+    "max": 2000.0,
+    "median": 2000.0,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.2833333333333333,
+    "min": 0.25,
+    "max": 0.31,
+    "median": 0.29,
+    "n": 3
+   }
+  },
+  "ext_buffers_malloc": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 149.10416666666666,
+    "min": 114.15625,
+    "max": 172.203125,
+    "median": 160.953125,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 39.269666666666666,
+    "min": 9.983,
+    "max": 63.549,
+    "median": 44.277,
+    "n": 3
+   },
+   "side_peak_mb": {
+    "mean": 96.60297775268555,
+    "min": 94.11293697357178,
+    "max": 100.08005332946777,
+    "median": 95.61594295501709,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 486333.1235620995,
+    "min": 473699.49612471095,
+    "max": 511377.9038076398,
+    "median": 473921.9707539478,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 33817.333333333336,
+    "min": 32936,
+    "max": 35564,
+    "median": 32952,
+    "n": 3
+   },
+   "collected": {
+    "mean": 73032230.33333333,
+    "min": 71128787,
+    "max": 76804332,
+    "median": 71163572,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 6.293033333333334,
+    "min": 6.1759,
+    "max": 6.4903,
+    "median": 6.2129,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.346666666666668,
+    "min": 30.23,
+    "max": 30.57,
+    "median": 30.24,
+    "n": 3
+   }
+  },
+  "ext_buffers_pymem": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 140.74479166666666,
+    "min": 122.03125,
+    "max": 171.453125,
+    "median": 128.75,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 99.27799999999999,
+    "min": 68.029,
+    "max": 116.96,
+    "median": 112.845,
+    "n": 3
+   },
+   "side_peak_mb": {
+    "mean": 96.59631093343098,
+    "min": 94.17666530609131,
+    "max": 99.22342586517334,
+    "median": 96.38884162902832,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 491372.6892969808,
+    "min": 476027.6672825498,
+    "max": 510627.7278988356,
+    "median": 487462.67270955694,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 34163.666666666664,
+    "min": 33095,
+    "max": 35498,
+    "median": 33898,
+    "n": 3
+   },
+   "collected": {
+    "mean": 73780272,
+    "min": 71472487,
+    "max": 76661777,
+    "median": 73206552,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 6.4838,
+    "min": 6.3523,
+    "max": 6.6215,
+    "median": 6.4776,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.23,
+    "min": 30.21,
+    "max": 30.25,
+    "median": 30.23,
+    "n": 3
+   }
+  },
+  "hidden_refs": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 305.7864583333333,
+    "min": 299.484375,
+    "max": 308.9375,
+    "median": 308.9375,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 71.47366666666667,
+    "min": 70.483,
+    "max": 72.765,
+    "median": 71.173,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 1195830.2519749533,
+    "min": 1160418.6479327085,
+    "max": 1243503.6422624576,
+    "median": 1183568.4657296936,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 17,
+    "min": 17,
+    "max": 17,
+    "median": 17,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 27855,
+    "min": 27855,
+    "max": 27855,
+    "median": 27855,
+    "n": 3
+   },
+   "collected": {
+    "mean": 59398725,
+    "min": 59398716,
+    "max": 59398731,
+    "median": 59398728,
+    "n": 3
+   },
+   "leaked_holders": {
+    "mean": 200003,
+    "min": 200003,
+    "max": 200003,
+    "median": 200003,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 6.7270666666666665,
+    "min": 6.414,
+    "max": 6.9549,
+    "median": 6.8123,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 17.213333333333335,
+    "min": 16.55,
+    "max": 17.71,
+    "median": 17.38,
+    "n": 3
+   }
+  },
+  "c_globals": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 131.890625,
+    "min": 131.640625,
+    "max": 132.078125,
+    "median": 131.953125,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 2.9913333333333334,
+    "min": 1.41,
+    "max": 4.571,
+    "median": 2.993,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 264118.81802600407,
+    "min": 250863.49179235514,
+    "max": 274707.3909699822,
+    "median": 266785.5713156749,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 7346.666666666667,
+    "min": 6979,
+    "max": 7643,
+    "median": 7418,
+    "n": 3
+   },
+   "collected": {
+    "mean": 15859286.666666666,
+    "min": 15065457,
+    "max": 16499093,
+    "median": 16013310,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 1.7170666666666667,
+    "min": 1.7089,
+    "max": 1.7304,
+    "median": 1.7119,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.413333333333334,
+    "min": 30.4,
+    "max": 30.42,
+    "median": 30.42,
+    "n": 3
+   }
+  },
+  "py_globals": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 131.96875,
+    "min": 131.859375,
+    "max": 132.03125,
+    "median": 132.015625,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 1.722,
+    "min": 1.423,
+    "max": 2.205,
+    "median": 1.538,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 261588.09801358194,
+    "min": 243710.0410086884,
+    "max": 279676.07448724034,
+    "median": 261378.17854481706,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 7276.333333333333,
+    "min": 6780,
+    "max": 7780,
+    "median": 7269,
+    "n": 3
+   },
+   "collected": {
+    "mean": 15707474.333333334,
+    "min": 14635892,
+    "max": 16794889,
+    "median": 15691642,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 1.7093333333333334,
+    "min": 1.6861,
+    "max": 1.7519,
+    "median": 1.69,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.419999999999998,
+    "min": 30.4,
+    "max": 30.45,
+    "median": 30.41,
+    "n": 3
+   }
+  },
+  "event_widgets runaway": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 162.77083333333334,
+    "min": 143.203125,
+    "max": 197.140625,
+    "median": 147.96875,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 114.67999999999999,
+    "min": 99.465,
+    "max": 138.331,
+    "median": 106.244,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 23680.699746532242,
+    "min": 22990.007693703006,
+    "max": 24400.689280017432,
+    "median": 23651.402265876288,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 305,
+    "min": 210,
+    "max": 380,
+    "median": 325,
+    "n": 3
+   },
+   "collected": {
+    "mean": 26490212,
+    "min": 25493964,
+    "max": 27333780,
+    "median": 26642892,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 4.2073,
+    "min": 4.1594,
+    "max": 4.2348,
+    "median": 4.2277,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 4.67,
+    "min": 4.62,
+    "max": 4.71,
+    "median": 4.68,
+    "n": 3
+   }
+  }
+ },
+ "incremental": {
+  "gen_frag sparse": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 203.88933333333333,
+    "min": 190.866,
+    "max": 211.028,
+    "median": 209.774,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 1.0473333333333332,
+    "min": 1.031,
+    "max": 1.056,
+    "median": 1.055,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 1,
+    "min": 1,
+    "max": 1,
+    "median": 1,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 188,
+    "min": 188,
+    "max": 188,
+    "median": 188,
+    "n": 3
+   },
+   "collected": {
+    "mean": 5700069,
+    "min": 5700069,
+    "max": 5700069,
+    "median": 5700069,
+    "n": 3
+   },
+   "final_rss_mb": {
+    "mean": 84,
+    "min": 84,
+    "max": 84,
+    "median": 84,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 0.7498,
+    "min": 0.7388,
+    "max": 0.7616,
+    "median": 0.749,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 1.52,
+    "min": 1.51,
+    "max": 1.53,
+    "median": 1.52,
+    "n": 3
+   }
+  },
+  "gen_frag churn": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 863.096,
+    "min": 856.497,
+    "max": 874.556,
+    "median": 858.235,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 3.8453333333333335,
+    "min": 3.675,
+    "max": 4.006,
+    "median": 3.855,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 1,
+    "min": 1,
+    "max": 1,
+    "median": 1,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 200,
+    "min": 200,
+    "max": 200,
+    "median": 200,
+    "n": 3
+   },
+   "collected": {
+    "mean": 4878473,
+    "min": 4878473,
+    "max": 4878473,
+    "median": 4878473,
+    "n": 3
+   },
+   "final_rss_mb": {
+    "mean": 146.33333333333334,
+    "min": 146,
+    "max": 147,
+    "median": 146,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 2.4017333333333335,
+    "min": 2.3158,
+    "max": 2.5558,
+    "median": 2.3336,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 4.303333333333334,
+    "min": 4.12,
+    "max": 4.48,
+    "median": 4.31,
+    "n": 3
+   }
+  },
+  "gen_frag churn acyclic": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 279.226,
+    "min": 223.895,
+    "max": 362.8,
+    "median": 250.983,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 3.059,
+    "min": 2.737,
+    "max": 3.566,
+    "median": 2.874,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 1,
+    "min": 1,
+    "max": 1,
+    "median": 1,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 131,
+    "min": 131,
+    "max": 131,
+    "median": 131,
+    "n": 3
+   },
+   "collected": {
+    "mean": 780959,
+    "min": 780959,
+    "max": 780959,
+    "median": 780959,
+    "n": 3
+   },
+   "final_rss_mb": {
+    "mean": 104.33333333333333,
+    "min": 93,
+    "max": 110,
+    "median": 110,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 0.9293333333333333,
+    "min": 0.7962,
+    "max": 1.1279,
+    "median": 0.8639,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 3.1733333333333333,
+    "min": 2.84,
+    "max": 3.69,
+    "median": 2.99,
+    "n": 3
+   }
+  },
+  "bigcollect": {
+   "runs": 3,
+   "final_collect_ms": {
+    "mean": 214.76666666666665,
+    "min": 200.5,
+    "max": 224.6,
+    "median": 219.2,
+    "n": 3
+   },
+   "rss_before_mb": {
+    "mean": 294,
+    "min": 294,
+    "max": 294,
+    "median": 294,
+    "n": 3
+   },
+   "rss_after_mb": {
+    "mean": 171,
+    "min": 171,
+    "max": 171,
+    "median": 171,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.6533333333333333,
+    "min": 0.58,
+    "max": 0.76,
+    "median": 0.62,
+    "n": 3
+   }
+  },
+  "container": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 15.163333333333334,
+    "min": 14.576,
+    "max": 16.067,
+    "median": 14.847,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 105,
+    "min": 105,
+    "max": 105,
+    "median": 105,
+    "n": 3
+   },
+   "collected": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 0.16773333333333332,
+    "min": 0.1606,
+    "max": 0.1812,
+    "median": 0.1614,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.5966666666666667,
+    "min": 0.56,
+    "max": 0.63,
+    "median": 0.6,
+    "n": 3
+   }
+  },
+  "doctree": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 1164.8666666666668,
+    "min": 1138.9,
+    "max": 1192.9,
+    "median": 1162.8,
+    "n": 3
+   },
+   "gc_max_ms": {
+    "mean": 1235.5666666666666,
+    "min": 1180.47,
+    "max": 1342.88,
+    "median": 1183.35,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 6.12,
+    "min": 5.837,
+    "max": 6.664,
+    "median": 5.859,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 529,
+    "min": 529,
+    "max": 529,
+    "median": 529,
+    "n": 3
+   },
+   "collected": {
+    "mean": 1101420.6666666667,
+    "min": 1101142,
+    "max": 1101813,
+    "median": 1101307,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 2.8546666666666667,
+    "min": 2.687,
+    "max": 3.168,
+    "median": 2.709,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 13.293333333333333,
+    "min": 12.82,
+    "max": 13.81,
+    "median": 13.25,
+    "n": 3
+   }
+  },
+  "migrations": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 579.2,
+    "min": 578.9,
+    "max": 579.6,
+    "median": 579.1,
+    "n": 3
+   },
+   "backlog_max": {
+    "mean": 83,
+    "min": 83,
+    "max": 83,
+    "median": 83,
+    "n": 3
+   },
+   "gc_max_ms": {
+    "mean": 108.79333333333334,
+    "min": 100.48,
+    "max": 113.76,
+    "median": 112.14,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 5.319,
+    "min": 4.957,
+    "max": 5.953,
+    "median": 5.047,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 647,
+    "min": 647,
+    "max": 647,
+    "median": 647,
+    "n": 3
+   },
+   "collected": {
+    "mean": 10774694,
+    "min": 10767370,
+    "max": 10789312,
+    "median": 10767400,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 3.031,
+    "min": 2.784,
+    "max": 3.467,
+    "median": 2.842,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 6.0,
+    "min": 5.55,
+    "max": 6.66,
+    "median": 5.79,
+    "n": 3
+   }
+  },
+  "deque": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 2871.366666666667,
+    "min": 2868.4,
+    "max": 2873.8,
+    "median": 2871.9,
+    "n": 3
+   },
+   "backlog_max": {
+    "mean": 271434,
+    "min": 268621,
+    "max": 276687,
+    "median": 268994,
+    "n": 3
+   },
+   "gc_max_ms": {
+    "mean": 110.66,
+    "min": 101.99,
+    "max": 120.56,
+    "median": 109.43,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 2.001333333333333,
+    "min": 1.922,
+    "max": 2.052,
+    "median": 2.03,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 67,
+    "min": 67,
+    "max": 67,
+    "median": 67,
+    "n": 3
+   },
+   "collected": {
+    "mean": 1240080.3333333333,
+    "min": 1237543,
+    "max": 1243048,
+    "median": 1239650,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 0.872,
+    "min": 0.846,
+    "max": 0.887,
+    "median": 0.883,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 2.1966666666666668,
+    "min": 2.09,
+    "max": 2.27,
+    "median": 2.23,
+    "n": 3
+   }
+  },
+  "bigbuffers 200KB": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 2156.9270833333335,
+    "min": 2156.90625,
+    "max": 2156.9375,
+    "median": 2156.9375,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 0.001652360272904237,
+    "min": 0.0014160177670419216,
+    "max": 0.0020830193534493446,
+    "median": 0.001458043698221445,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 0.11673125001834705,
+    "min": 0.1145033750217408,
+    "max": 0.11875733302440494,
+    "median": 0.11693304200889543,
+    "n": 3
+   },
+   "mb_per_collection": {
+    "mean": 2000.0,
+    "min": 2000.0,
+    "max": 2000.0,
+    "median": 2000.0,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.16666666666666669,
+    "min": 0.16,
+    "max": 0.17,
+    "median": 0.17,
+    "n": 3
+   }
+  },
+  "bigbuffers 4MB": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 2031.2239583333333,
+    "min": 2031.1875,
+    "max": 2031.265625,
+    "median": 2031.21875,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 0.004277661597977082,
+    "min": 0.0038330326788127422,
+    "max": 0.004707952030003071,
+    "median": 0.004292000085115433,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 0.10581586100549127,
+    "min": 0.10456266702385619,
+    "max": 0.10666699998546392,
+    "median": 0.10621791600715369,
+    "n": 3
+   },
+   "mb_per_collection": {
+    "mean": 2000.0,
+    "min": 2000.0,
+    "max": 2000.0,
+    "median": 2000.0,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.14333333333333334,
+    "min": 0.14,
+    "max": 0.15,
+    "median": 0.14,
+    "n": 3
+   }
+  },
+  "ext_buffers_malloc": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 2329.9427083333335,
+    "min": 2319.625,
+    "max": 2342.828125,
+    "median": 2327.375,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 23.508,
+    "min": 16.688,
+    "max": 34.18,
+    "median": 19.656,
+    "n": 3
+   },
+   "side_peak_mb": {
+    "mean": 1987.1680545806885,
+    "min": 1984.7709636688232,
+    "max": 1989.092866897583,
+    "median": 1987.6403331756592,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 358539.8470122997,
+    "min": 333153.96971213893,
+    "max": 377596.1845946681,
+    "median": 364869.38673009205,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 1762.6666666666667,
+    "min": 1638,
+    "max": 1856,
+    "median": 1794,
+    "n": 3
+   },
+   "collected": {
+    "mean": 53523657,
+    "min": 49715742,
+    "max": 56374507,
+    "median": 54480722,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 6.347033333333333,
+    "min": 6.2858,
+    "max": 6.391,
+    "median": 6.3643,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.30666666666667,
+    "min": 30.28,
+    "max": 30.34,
+    "median": 30.3,
+    "n": 3
+   }
+  },
+  "ext_buffers_pymem": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 2320.796875,
+    "min": 2311.875,
+    "max": 2327.890625,
+    "median": 2322.625,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 54.406333333333336,
+    "min": 39.015,
+    "max": 69.425,
+    "median": 54.779,
+    "n": 3
+   },
+   "side_peak_mb": {
+    "mean": 1987.884477297465,
+    "min": 1987.2500371932983,
+    "max": 1989.0483932495117,
+    "median": 1987.355001449585,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 351463.2491450756,
+    "min": 335021.0235317413,
+    "max": 369177.3178882075,
+    "median": 350191.406015278,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 1728.3333333333333,
+    "min": 1647,
+    "max": 1816,
+    "median": 1722,
+    "n": 3
+   },
+   "collected": {
+    "mean": 52464783.666666664,
+    "min": 49960127,
+    "max": 55152722,
+    "median": 52281502,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 6.5328333333333335,
+    "min": 6.5126,
+    "max": 6.5447,
+    "median": 6.5412,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.366666666666667,
+    "min": 30.31,
+    "max": 30.44,
+    "median": 30.35,
+    "n": 3
+   }
+  },
+  "hidden_refs": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 438.2135416666667,
+    "min": 438.078125,
+    "max": 438.3125,
+    "median": 438.25,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 36.461666666666666,
+    "min": 13.234,
+    "max": 51.039,
+    "median": 45.112,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 941320.770736529,
+    "min": 917509.894765381,
+    "max": 976109.5758151482,
+    "median": 930342.841629058,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 2266,
+    "min": 2266,
+    "max": 2266,
+    "median": 2266,
+    "n": 3
+   },
+   "collected": {
+    "mean": 59114065.333333336,
+    "min": 59114008,
+    "max": 59114110,
+    "median": 59114078,
+    "n": 3
+   },
+   "leaked_holders": {
+    "mean": 200003,
+    "min": 200003,
+    "max": 200003,
+    "median": 200003,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 10.8938,
+    "min": 10.2854,
+    "max": 11.2908,
+    "median": 11.1052,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 23.083333333333332,
+    "min": 22.3,
+    "max": 23.59,
+    "median": 23.36,
+    "n": 3
+   }
+  },
+  "c_globals": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 146.32291666666666,
+    "min": 146.21875,
+    "max": 146.515625,
+    "median": 146.234375,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 8.572666666666667,
+    "min": 4.232,
+    "max": 12.006,
+    "median": 9.48,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 252450.31424531157,
+    "min": 227758.1230145277,
+    "max": 269083.64177656954,
+    "median": 260509.17794483752,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 1861.3333333333333,
+    "min": 1679,
+    "max": 1984,
+    "median": 1921,
+    "n": 3
+   },
+   "collected": {
+    "mean": 15075637,
+    "min": 13592964,
+    "max": 16069512,
+    "median": 15564435,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 3.0873333333333335,
+    "min": 2.9222,
+    "max": 3.1924,
+    "median": 3.1474,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.45,
+    "min": 30.44,
+    "max": 30.46,
+    "median": 30.45,
+    "n": 3
+   }
+  },
+  "py_globals": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 146.32291666666666,
+    "min": 146.1875,
+    "max": 146.421875,
+    "median": 146.359375,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 10.817333333333334,
+    "min": 6.949,
+    "max": 13.047,
+    "median": 12.456,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 244063.34060984734,
+    "min": 220935.5079547834,
+    "max": 266540.58218411234,
+    "median": 244713.93169064625,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 1799.6666666666667,
+    "min": 1629,
+    "max": 1965,
+    "median": 1805,
+    "n": 3
+   },
+   "collected": {
+    "mean": 14575981.333333334,
+    "min": 13185627,
+    "max": 15922879,
+    "median": 14619438,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 3.0077666666666665,
+    "min": 2.8519,
+    "max": 3.158,
+    "median": 3.0134,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.64666666666667,
+    "min": 30.61,
+    "max": 30.67,
+    "median": 30.66,
+    "n": 3
+   }
+  },
+  "event_widgets runaway": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 365.75,
+    "min": 337.125,
+    "max": 400.078125,
+    "median": 360.046875,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 149.293,
+    "min": 115.411,
+    "max": 188.946,
+    "median": 143.522,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 24769.656448384485,
+    "min": 23004.376444564637,
+    "max": 26693.414148738135,
+    "median": 24611.17875185068,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 208,
+    "min": 195,
+    "max": 230,
+    "median": 199,
+    "n": 3
+   },
+   "collected": {
+    "mean": 26145516,
+    "min": 24632004,
+    "max": 27490068,
+    "median": 26314476,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 4.061633333333333,
+    "min": 3.9014,
+    "max": 4.1461,
+    "median": 4.1374,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 5.046666666666667,
+    "min": 4.75,
+    "max": 5.26,
+    "median": 5.13,
+    "n": 3
+   }
+  }
+ },
+ "legacy_option": {
+  "gen_frag sparse": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 30.499666666666666,
+    "min": 27.601,
+    "max": 33.22,
+    "median": 30.678,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 0.876,
+    "min": 0.869,
+    "max": 0.888,
+    "median": 0.871,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 2,
+    "min": 2,
+    "max": 2,
+    "median": 2,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 187,
+    "min": 187,
+    "max": 187,
+    "median": 187,
+    "n": 3
+   },
+   "collected": {
+    "mean": 5700019,
+    "min": 5700019,
+    "max": 5700019,
+    "median": 5700019,
+    "n": 3
+   },
+   "final_rss_mb": {
+    "mean": 53.666666666666664,
+    "min": 53,
+    "max": 54,
+    "median": 54,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 0.5909333333333333,
+    "min": 0.5824,
+    "max": 0.6034,
+    "median": 0.587,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 1.01,
+    "min": 1.01,
+    "max": 1.01,
+    "median": 1.01,
+    "n": 3
+   }
+  },
+  "gen_frag churn": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 715.887,
+    "min": 703.149,
+    "max": 732.127,
+    "median": 712.385,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 3.5,
+    "min": 3.448,
+    "max": 3.576,
+    "median": 3.476,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 2,
+    "min": 2,
+    "max": 2,
+    "median": 2,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 199,
+    "min": 199,
+    "max": 199,
+    "median": 199,
+    "n": 3
+   },
+   "collected": {
+    "mean": 6000021,
+    "min": 6000021,
+    "max": 6000021,
+    "median": 6000021,
+    "n": 3
+   },
+   "final_rss_mb": {
+    "mean": 307,
+    "min": 307,
+    "max": 307,
+    "median": 307,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 2.325,
+    "min": 2.2804,
+    "max": 2.3931,
+    "median": 2.3015,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 3.8,
+    "min": 3.75,
+    "max": 3.89,
+    "median": 3.76,
+    "n": 3
+   }
+  },
+  "gen_frag churn acyclic": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 456.33733333333333,
+    "min": 453.772,
+    "max": 457.986,
+    "median": 457.254,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 3.8233333333333333,
+    "min": 3.752,
+    "max": 3.908,
+    "median": 3.81,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 1,
+    "min": 1,
+    "max": 1,
+    "median": 1,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 131,
+    "min": 131,
+    "max": 131,
+    "median": 131,
+    "n": 3
+   },
+   "collected": {
+    "mean": 960151,
+    "min": 960151,
+    "max": 960151,
+    "median": 960151,
+    "n": 3
+   },
+   "final_rss_mb": {
+    "mean": 129,
+    "min": 129,
+    "max": 129,
+    "median": 129,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 1.9338666666666666,
+    "min": 1.8901,
+    "max": 1.9963,
+    "median": 1.9152,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 3.933333333333333,
+    "min": 3.86,
+    "max": 4.02,
+    "median": 3.92,
+    "n": 3
+   }
+  },
+  "bigcollect": {
+   "runs": 3,
+   "final_collect_ms": {
+    "mean": 191.26666666666668,
+    "min": 188.8,
+    "max": 192.8,
+    "median": 192.2,
+    "n": 3
+   },
+   "rss_before_mb": {
+    "mean": 294,
+    "min": 294,
+    "max": 294,
+    "median": 294,
+    "n": 3
+   },
+   "rss_after_mb": {
+    "mean": 172,
+    "min": 172,
+    "max": 172,
+    "median": 172,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.5133333333333333,
+    "min": 0.51,
+    "max": 0.52,
+    "median": 0.51,
+    "n": 3
+   }
+  },
+  "container": {
+   "runs": 3,
+   "gc_ms_max": {
+    "mean": 8.478,
+    "min": 8.219,
+    "max": 8.701,
+    "median": 8.514,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 105,
+    "min": 105,
+    "max": 105,
+    "median": 105,
+    "n": 3
+   },
+   "collected": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 0.11236666666666667,
+    "min": 0.1102,
+    "max": 0.116,
+    "median": 0.1109,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.5066666666666667,
+    "min": 0.5,
+    "max": 0.51,
+    "median": 0.51,
+    "n": 3
+   }
+  },
+  "doctree": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 1189.0333333333333,
+    "min": 1189.0,
+    "max": 1189.1,
+    "median": 1189.0,
+    "n": 3
+   },
+   "gc_max_ms": {
+    "mean": 644.6833333333334,
+    "min": 627.19,
+    "max": 658.99,
+    "median": 647.87,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 5.433,
+    "min": 5.382,
+    "max": 5.464,
+    "median": 5.453,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 3,
+    "min": 3,
+    "max": 3,
+    "median": 3,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 525,
+    "min": 525,
+    "max": 525,
+    "median": 525,
+    "n": 3
+   },
+   "collected": {
+    "mean": 1143396.6666666667,
+    "min": 1143142,
+    "max": 1143731,
+    "median": 1143317,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 2.259333333333333,
+    "min": 2.227,
+    "max": 2.307,
+    "median": 2.244,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 9.373333333333333,
+    "min": 9.26,
+    "max": 9.45,
+    "median": 9.41,
+    "n": 3
+   }
+  },
+  "migrations": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 375.46666666666664,
+    "min": 375.4,
+    "max": 375.5,
+    "median": 375.5,
+    "n": 3
+   },
+   "backlog_max": {
+    "mean": 25,
+    "min": 25,
+    "max": 25,
+    "median": 25,
+    "n": 3
+   },
+   "gc_max_ms": {
+    "mean": 283.99,
+    "min": 273.65,
+    "max": 294.17,
+    "median": 284.15,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 5.457333333333333,
+    "min": 5.273,
+    "max": 5.661,
+    "median": 5.438,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 4,
+    "min": 4,
+    "max": 4,
+    "median": 4,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 650,
+    "min": 650,
+    "max": 650,
+    "median": 650,
+    "n": 3
+   },
+   "collected": {
+    "mean": 10717934,
+    "min": 10717934,
+    "max": 10717934,
+    "median": 10717934,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 3.361666666666667,
+    "min": 3.217,
+    "max": 3.522,
+    "median": 3.346,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 5.966666666666667,
+    "min": 5.78,
+    "max": 6.16,
+    "median": 5.96,
+    "n": 3
+   }
+  },
+  "deque": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 415.7,
+    "min": 412.7,
+    "max": 419.4,
+    "median": 415.0,
+    "n": 3
+   },
+   "backlog_max": {
+    "mean": 35996.333333333336,
+    "min": 35684,
+    "max": 36402,
+    "median": 35903,
+    "n": 3
+   },
+   "gc_max_ms": {
+    "mean": 9.33,
+    "min": 8.73,
+    "max": 9.84,
+    "median": 9.42,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 1.0393333333333332,
+    "min": 1.028,
+    "max": 1.055,
+    "median": 1.035,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 67,
+    "min": 67,
+    "max": 67,
+    "median": 67,
+    "n": 3
+   },
+   "collected": {
+    "mean": 1478817,
+    "min": 1478101,
+    "max": 1479176,
+    "median": 1479174,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 0.24033333333333332,
+    "min": 0.235,
+    "max": 0.248,
+    "median": 0.238,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 1.0833333333333335,
+    "min": 1.07,
+    "max": 1.1,
+    "median": 1.08,
+    "n": 3
+   }
+  },
+  "bigbuffers 200KB": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 1895.3854166666667,
+    "min": 1776.078125,
+    "max": 2098.171875,
+    "median": 1811.90625,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 0.6220139912329614,
+    "min": 0.5832919850945473,
+    "max": 0.6433330127038062,
+    "median": 0.6394169759005308,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 0.18285412465532622,
+    "min": 0.14294166601030156,
+    "max": 0.21215104195289314,
+    "median": 0.19346966600278392,
+    "n": 3
+   },
+   "mb_per_collection": {
+    "mean": 2000.0,
+    "min": 2000.0,
+    "max": 2000.0,
+    "median": 2000.0,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.24666666666666667,
+    "min": 0.2,
+    "max": 0.28,
+    "median": 0.26,
+    "n": 3
+   }
+  },
+  "bigbuffers 4MB": {
+   "runs": 3,
+   "peak_rss_mb": {
+    "mean": 1127.875,
+    "min": 1127.84375,
+    "max": 1127.921875,
+    "median": 1127.859375,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 8.942847334158918,
+    "min": 7.963916985318065,
+    "max": 9.529041999485344,
+    "median": 9.335583017673343,
+    "n": 3
+   },
+   "wall_s": {
+    "mean": 0.11311094435707976,
+    "min": 0.11012304201722145,
+    "max": 0.11715916602406651,
+    "median": 0.11205062502995133,
+    "n": 3
+   },
+   "mb_per_collection": {
+    "mean": 2000.0,
+    "min": 2000.0,
+    "max": 2000.0,
+    "median": 2000.0,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 0.15,
+    "min": 0.15,
+    "max": 0.15,
+    "median": 0.15,
+    "n": 3
+   }
+  },
+  "ext_buffers_malloc": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 288.7135416666667,
+    "min": 288.46875,
+    "max": 288.84375,
+    "median": 288.828125,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 21.878666666666668,
+    "min": 5.259,
+    "max": 32.434,
+    "median": 27.943,
+    "n": 3
+   },
+   "side_peak_mb": {
+    "mean": 196.22822252909342,
+    "min": 196.193097114563,
+    "max": 196.29804039001465,
+    "median": 196.19353008270264,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 389870.7815985817,
+    "min": 388050.2559319907,
+    "max": 391026.0966222129,
+    "median": 390535.9922415415,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 1912.3333333333333,
+    "min": 1903,
+    "max": 1918,
+    "median": 1916,
+    "n": 3
+   },
+   "collected": {
+    "mean": 58540153.666666664,
+    "min": 58254072,
+    "max": 58713807,
+    "median": 58652582,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 6.1216,
+    "min": 6.1069,
+    "max": 6.1393,
+    "median": 6.1186,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.196666666666665,
+    "min": 30.19,
+    "max": 30.2,
+    "median": 30.2,
+    "n": 3
+   }
+  },
+  "ext_buffers_pymem": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 288.8229166666667,
+    "min": 288.46875,
+    "max": 289.109375,
+    "median": 288.890625,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 5.322666666666667,
+    "min": 5.129,
+    "max": 5.528,
+    "median": 5.311,
+    "n": 3
+   },
+   "side_peak_mb": {
+    "mean": 196.1368865966797,
+    "min": 196.00861835479736,
+    "max": 196.20877838134766,
+    "median": 196.19326305389404,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 388397.1739721557,
+    "min": 387417.09869178565,
+    "max": 388931.8062378403,
+    "median": 388842.61698684114,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 1905.6666666666667,
+    "min": 1901,
+    "max": 1909,
+    "median": 1907,
+    "n": 3
+   },
+   "collected": {
+    "mean": 58336038.666666664,
+    "min": 58193287,
+    "max": 58438252,
+    "median": 58376577,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 6.1908,
+    "min": 6.1329,
+    "max": 6.2344,
+    "median": 6.2051,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.186666666666667,
+    "min": 30.18,
+    "max": 30.19,
+    "median": 30.19,
+    "n": 3
+   }
+  },
+  "hidden_refs": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 313.7864583333333,
+    "min": 313.765625,
+    "max": 313.796875,
+    "median": 313.796875,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 86.01333333333334,
+    "min": 80.977,
+    "max": 90.611,
+    "median": 86.452,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 1071118.365492017,
+    "min": 1067124.2993653684,
+    "max": 1075159.1842049602,
+    "median": 1071071.612905722,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 9,
+    "min": 9,
+    "max": 9,
+    "median": 9,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 2252,
+    "min": 2252,
+    "max": 2252,
+    "median": 2252,
+    "n": 3
+   },
+   "collected": {
+    "mean": 59383172,
+    "min": 59383056,
+    "max": 59383236,
+    "median": 59383224,
+    "n": 3
+   },
+   "leaked_holders": {
+    "mean": 200003,
+    "min": 200003,
+    "max": 200003,
+    "median": 200003,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 8.3821,
+    "min": 8.327,
+    "max": 8.4097,
+    "median": 8.4096,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 19.273333333333333,
+    "min": 19.19,
+    "max": 19.35,
+    "median": 19.28,
+    "n": 3
+   }
+  },
+  "c_globals": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 132.33854166666666,
+    "min": 132.28125,
+    "max": 132.4375,
+    "median": 132.296875,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 2.9423333333333335,
+    "min": 1.983,
+    "max": 3.858,
+    "median": 2.986,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 279289.62442432035,
+    "min": 274311.4011626575,
+    "max": 282343.27751034405,
+    "median": 281214.1945999596,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 2054.6666666666665,
+    "min": 2018,
+    "max": 2077,
+    "median": 2069,
+    "n": 3
+   },
+   "collected": {
+    "mean": 16773291,
+    "min": 16473865,
+    "max": 16955667,
+    "median": 16890341,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 2.0870333333333333,
+    "min": 2.054,
+    "max": 2.1141,
+    "median": 2.093,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.363333333333333,
+    "min": 30.35,
+    "max": 30.38,
+    "median": 30.36,
+    "n": 3
+   }
+  },
+  "py_globals": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 132.35416666666666,
+    "min": 132.328125,
+    "max": 132.390625,
+    "median": 132.34375,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 2.395,
+    "min": 1.712,
+    "max": 3.746,
+    "median": 1.727,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 279584.84946516436,
+    "min": 277875.009491039,
+    "max": 280682.5869348499,
+    "median": 280196.9519696041,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 2057,
+    "min": 2045,
+    "max": 2065,
+    "median": 2061,
+    "n": 3
+   },
+   "collected": {
+    "mean": 16792355.666666668,
+    "min": 16694373,
+    "max": 16857683,
+    "median": 16825011,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 2.0674333333333332,
+    "min": 2.0509,
+    "max": 2.0888,
+    "median": 2.0626,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 30.503333333333334,
+    "min": 30.47,
+    "max": 30.57,
+    "median": 30.47,
+    "n": 3
+   }
+  },
+  "event_widgets runaway": {
+   "runs": 3,
+   "rss_peak_mb": {
+    "mean": 150.44270833333334,
+    "min": 145.15625,
+    "max": 158.125,
+    "median": 148.046875,
+    "n": 3
+   },
+   "gc_ms_max": {
+    "mean": 132.26433333333333,
+    "min": 113.44,
+    "max": 162.724,
+    "median": 120.629,
+    "n": 3
+   },
+   "ops_per_s": {
+    "mean": 25232.68108070142,
+    "min": 25058.055489514532,
+    "max": 25431.98412261825,
+    "median": 25208.003629971474,
+    "n": 3
+   },
+   "full_collections": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "n": 3
+   },
+   "young_collections": {
+    "mean": 92,
+    "min": 85,
+    "max": 105,
+    "median": 86,
+    "n": 3
+   },
+   "collected": {
+    "mean": 28227068,
+    "min": 27682788,
+    "max": 28915404,
+    "median": 28083012,
+    "n": 3
+   },
+   "gc_s": {
+    "mean": 4.211366666666667,
+    "min": 4.163,
+    "max": 4.291,
+    "median": 4.1801,
+    "n": 3
+   },
+   "process_s": {
+    "mean": 4.5200000000000005,
+    "min": 4.48,
+    "max": 4.59,
+    "median": 4.49,
+    "n": 3
+   }
+  }
+ }
+}

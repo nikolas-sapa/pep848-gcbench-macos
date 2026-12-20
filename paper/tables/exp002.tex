@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Configuration & peak RSS (MB) & wall (s) & longest pause (ms) & collected in run & freed at end (MB) \\
+\midrule
+main, plain & 274.2 & 1.0 & 5.2 & 1,481,555 & 0.0 \\
+incremental, plain & 2,957.2 & 1.8 & 99.4 & 1,238,851 & 18.5 \\
+incremental, collect every 100k & 1,085.4 & 1.4 & 36.3 & 1,499,150 & 0.0 \\
+incremental, collect every 20k & 242.6 & 1.2 & 11.7 & 1,499,150 & 0.0 \\
+\bottomrule
+\end{tabular}

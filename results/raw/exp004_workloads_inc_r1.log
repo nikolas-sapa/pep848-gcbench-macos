@@ -1,0 +1,4 @@
+workloads web_service              rc=0   62.5s
+workloads orm_session mixed        rc=0   60.4s
+workloads async_server             rc=0   30.2s
+workloads json_churn               rc=0   30.4s

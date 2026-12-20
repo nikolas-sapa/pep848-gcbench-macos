@@ -1,0 +1,5 @@
+LICENSE
+
+Paper text, tables, figures and documentation: Creative Commons Attribution 4.0 International (CC BY 4.0).
+Source code (src/, tests/, reproduction/, data/gcbench_macos/_macrss.py): MIT License.
+Third-party material retains its own license: gcbench harness from Yhg1s/cpython (PSF-2.0 / Python Software Foundation License), CPython source (PSF-2.0).

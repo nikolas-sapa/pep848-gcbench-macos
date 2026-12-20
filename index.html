@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reclamation lag in CPython PEP 848 incremental GC - macOS/arm64 replication</title>
+<style>body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.55;color:#111}h1{font-size:1.6rem}code{background:#f2f2f2;padding:1px 4px;border-radius:3px}table{border-collapse:collapse;margin:16px 0}td,th{border:1px solid #ccc;padding:4px 8px;text-align:right}td:first-child,th:first-child{text-align:left}.note{background:#fff8e1;border-left:4px solid #f0ad4e;padding:10px 14px}</style></head><body>
+<h1>Reclamation lag in CPython&#39;s PEP 848 incremental garbage collector</h1>
+<p><em>An independent macOS/arm64 replication and decomposition. Technical report, 20 December 2026. AI-assisted; not peer reviewed; no independent human validation obtained.</em></p>
+<p class="note">Status: technical note, below-10/10 result (honest score 6.0/10). Measurements only; no claim that PEP 848 should be rejected.</p>
+<h2>Links</h2><ul>
+<li><a href="paper/paper.pdf">Paper (PDF, 10 pages)</a> | <a href="paper/paper.tex">LaTeX source</a></li>
+<li><a href="https://github.com/nikolas-sapa/pep848-gcbench-macos/releases/latest">Release with paper and artifact archive</a></li>
+<li><a href="SCORECARD.md">Scorecard</a> | <a href="PROJECT_STATE.md">Project state</a> | <a href="SUBMISSION_LOG.md">Submission log</a></li>
+<li><a href="results/tables/compare_three.md">Full comparison table</a> | <a href="results/headline_results.json">Headline results (JSON)</a></li>
+</ul>
+<h2>Headline numbers (mean of 3 runs; main at fork point a6ad448 vs incremental-gc 91b7749)</h2>
+<table><tr><th>Workload</th><th>main</th><th>incremental</th><th>ratio</th></tr>
+<tr><td>deque peak RSS (MB)</td><td>277.0</td><td>2871.4</td><td>10.37x</td></tr>
+<tr><td>bigbuffers 200KB peak RSS (MB)</td><td>232.2</td><td>2156.9</td><td>9.29x</td></tr>
+<tr><td>migrations peak RSS (MB)</td><td>287.9</td><td>579.2</td><td>2.01x</td></tr>
+<tr><td>ext_buffers_malloc side-buffer peak (MB)</td><td>96.6</td><td>1987.2</td><td>20.57x</td></tr>
+<tr><td>gen_frag churn run time (s)</td><td>8.46</td><td>3.85</td><td>0.45x</td></tr>
+<tr><td>container longest GC pause (ms)</td><td>89.8</td><td>15.2</td><td>0.17x</td></tr></table>
+<h2>Reproduce</h2><p>See <a href="README.md">README.md</a> and <a href="reproduction/reproduce.sh">reproduction/reproduce.sh</a>. Inputs pinned: CPython branch <code>incremental-gc</code> commit <code>91b7749</code>, fork-point main <code>a6ad448</code>, gcbench harness commit <code>ed994b47</code> with SHA-256 checksums.</p>
+<h2>Decision clock</h2><p>Python Steering Council / CPython core team decide PEP 848 for Python 3.16 before 3.16.0 beta1 on 2027-05-04 (PEP 826).</p>
+<p>License: CC BY 4.0 (text), MIT (code); third-party material keeps its own license. See <a href="LICENSE">LICENSE</a>.</p>
+</body></html>

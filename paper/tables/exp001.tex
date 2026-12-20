@@ -1,0 +1,33 @@
+\begin{tabular}{llrrrr}
+\toprule
+Benchmark & Metric & main (fork) & incremental & legacy option & inc/main \\
+\midrule
+deque & peak RSS (MB) & 277.0 & 2,871.4 & 415.7 & 10.37$\times$ \\
+deque & garbage backlog (objects) & 22,869 & 271,434 & 35,996 & 11.87$\times$ \\
+deque & longest GC pause (ms) & 6.1 & 110.7 & 9.3 & 18.24$\times$ \\
+deque & run time (s) & 1.02 & 2.00 & 1.04 & 1.97$\times$ \\
+bigbuffers 200KB & peak RSS (MB) & 232.2 & 2,156.9 & 1,895.4 & 9.29$\times$ \\
+bigbuffers 200KB & allocated per collection (MB) & 182 & 2,000 & 2,000 & 11.00$\times$ \\
+bigbuffers 4MB & peak RSS (MB) & 1,552.3 & 2,031.2 & 1,127.9 & 1.31$\times$ \\
+migrations & peak RSS (MB) & 287.9 & 579.2 & 375.5 & 2.01$\times$ \\
+migrations & longest GC pause (ms) & 239.2 & 108.8 & 284.0 & 0.45$\times$ \\
+migrations & run time (s) & 10.41 & 5.32 & 5.46 & 0.51$\times$ \\
+doctree & peak RSS (MB) & 1,178.0 & 1,164.9 & 1,189.0 & 0.99$\times$ \\
+doctree & longest GC pause (ms) & 1,027.7 & 1,235.6 & 644.7 & 1.20$\times$ \\
+doctree & run time (s) & 8.95 & 6.12 & 5.43 & 0.68$\times$ \\
+ext\_buffers\_malloc & peak RSS (MB) & 149.1 & 2,329.9 & 288.7 & 15.63$\times$ \\
+ext\_buffers\_malloc & side-buffer peak (MB) & 96.6 & 1,987.2 & 196.2 & 20.57$\times$ \\
+ext\_buffers\_malloc & throughput (k ops/s) & 486.3 & 358.5 & 389.9 & 0.74$\times$ \\
+ext\_buffers\_pymem & side-buffer peak (MB) & 96.6 & 1,987.9 & 196.1 & 20.58$\times$ \\
+ext\_buffers\_pymem & throughput (k ops/s) & 491.4 & 351.5 & 388.4 & 0.72$\times$ \\
+gen\_frag sparse & final RSS (MB) & 52.7 & 84.0 & 53.7 & 1.59$\times$ \\
+gen\_frag churn & run time (s) & 8.46 & 3.85 & 3.50 & 0.45$\times$ \\
+gen\_frag churn & longest GC pause (ms) & 387.5 & 863.1 & 715.9 & 2.23$\times$ \\
+hidden\_refs & peak RSS (MB) & 305.8 & 438.2 & 313.8 & 1.43$\times$ \\
+hidden\_refs & throughput (k ops/s) & 1,195.8 & 941.3 & 1,071.1 & 0.79$\times$ \\
+event\_widgets runaway & peak RSS (MB) & 162.8 & 365.8 & 150.4 & 2.25$\times$ \\
+container & longest GC pause (ms) & 89.8 & 15.2 & 8.5 & 0.17$\times$ \\
+c\_globals & throughput (k ops/s) & 264.1 & 252.5 & 279.3 & 0.96$\times$ \\
+py\_globals & throughput (k ops/s) & 261.6 & 244.1 & 279.6 & 0.93$\times$ \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,16 @@
+pathology gen_frag sparse          rc=0    1.8s
+pathology gen_frag churn           rc=0    5.3s
+pathology gen_frag churn acyclic   rc=0    3.6s
+pathology bigcollect               rc=0    0.7s
+pathology container                rc=0    0.7s
+pathology doctree                  rc=0   15.3s
+pathology migrations               rc=0    6.5s
+pathology deque                    rc=0    2.7s
+pathology bigbuffers 200KB         rc=0    0.2s
+pathology bigbuffers 4MB           rc=0    0.2s
+pathology ext_buffers_malloc       rc=0   30.6s
+pathology ext_buffers_pymem        rc=0   30.4s
+pathology hidden_refs              rc=0   28.1s
+pathology c_globals                rc=0   30.6s
+pathology py_globals               rc=0   30.7s
+pathology event_widgets runaway    rc=0    4.9s

@@ -1,0 +1,7 @@
+host: macOS 27.0.0 arm64 (Darwin 27.0.0), Apple Silicon, 8 cores, 16 GB RAM
+compiler: Apple clang 21.0.0 (clang-2100.3.34.2), target arm64-apple-darwin27.0.0
+python build: 3.16.0a0, ./configure --quiet (default flags, no PGO), make -j8
+main baseline: 3.16.0a0 (main, fork commit a6ad448237755cfd2d52d6002f7c38f5f67b5ab2)
+incremental: 3.16.0a0 (heads/incremental-gc:91b7749df68b435664cd1aa00af28f46a21f06c1)
+harness: Yhg1s/cpython ftgc-benchmarks ed994b47a26e8c5c46b931155359d940b669cc76 Tools/gcbench
+host date: 2026-12-20 (EET)

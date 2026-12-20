@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Reclamation lag in CPython PEP 848 incremental garbage collector: an independent macOS/arm64 replication and decomposition"
+message: "Prepared with AI assistance; no independent human validation yet."
+type: report
+version: 1.0.0
+date-released: 2026-12-20
+authors:
+  - name: "Independent research note (AI-assisted, OpenAI Codex)"
+license: CC-BY-4.0

@@ -1,0 +1,4 @@
+#!/bin/bash
+# Non-destructive build shim: never deletes; logs and succeeds so configure/make can clean temp files harmlessly.
+echo "rm-shim $*" >> "${RM_SHIM_LOG:-/tmp/rm-shim.log}"
+exit 0

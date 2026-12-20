@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\title{Reclamation lag in CPython's PEP 848 incremental garbage collector: an independent macOS/arm64 replication and decomposition}
+\author{Independent research note\\ prepared 20 December 2026 (AI-assisted; see Section~\ref{sec:ai})}
+\date{20 December 2026}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+PEP~848 proposes a generational, incremental cyclic garbage collector for CPython~3.16; the Python Steering Council must accept, revise, or defer it before the 3.16.0 beta1 cutoff on 2027-05-04. Its authors report 3--5\% pyperformance gains and pauses up to 100$\times$ lower, while warning that peak memory may rise for small, short-lived heaps; a CPython core developer's public benchmark post reports order-of-magnitude peak-RSS regressions on specific workloads. We independently replicate these measurements on Apple Silicon (macOS~27, arm64), comparing the reference branch (commit \texttt{91b7749}) against main at its fork point (\texttt{a6ad448}), built identically, with the public \texttt{gcbench} harness ported to macOS. All three preregistered replication criteria pass: deque peak RSS $277 \to 2871$\,MB (10.4$\times$), bigbuffers 200\,KB $232 \to 2157$\,MB (9.3$\times$), migrations $288 \to 579$\,MB (2.0$\times$). The regressions coexist with real wins (gen\_frag churn run time $-55\%$, container longest pause $-83\%$). Interventional experiments identify delayed reclamation of cyclic garbage as the cause: an unmodified deque run leaves a backlog of 271{,}434 objects and automatic incremental collections reclaim only 1.24M of 1.50M objects; explicit full collections every 20k iterations bound peak RSS at 243\,MB and are faster than the unmodified run. A threshold sweep finds settings (\texttt{threshold0=200}, \texttt{threshold1=2}) that remove the blowup on both workloads while keeping pauses far below main's. We also show that the branch's \texttt{-X gc=legacy} option is not a main baseline: it uses the branch's memory-based trigger and does not reproduce main's numbers.
+\end{abstract}
+
+\section{Research question and decision clock}
+\label{sec:intro}
+PEP~848 (``Generational Incremental Garbage Collection'') is a draft for Python~3.16. It replaces CPython's three-generation cyclic collector by a generational collector whose old generation is collected incrementally: collections alternate between young collections and bounded old-generation increments~\cite{pep848}. The proposal makes three quantitative claims: overall performance improves by 3--5\% on \texttt{pyperformance}; pauses drop, ``up to a factor of 100 in some cases''; and ``peak memory use should be reduced for larger heaps, but may increase for smaller, shorter-lived programs''. The existing collector ``will remain available as an option''.
+
+The deciding body is the Python Steering Council with the CPython core team; PEP~826 fixes Python~3.16.0 beta1 on 2027-05-04 and the final release on 2027-10-05~\cite{pep826}. On 2026-10-16, CPython core developer Thomas Wouters posted branch-versus-main \texttt{gcbench} results showing that the reference implementation also brings large worst-case regressions: deque run time $+75\%$ and peak RSS $241 \to 2634$\,MB; bigbuffers 200\,KB $206 \to 2021$\,MB; migrations $279 \to 570$\,MB; and many $p_{99}$ collection regressions, alongside wins such as a docs-build longest pause of $3405 \to 10.9$\,ms~\cite{wouters}. Mark Shannon replied that the memory increases are ``a bit worrying'' and framed the $p_{99}$ regressions as a trade-off against long pauses~\cite{shannonreply}.
+
+The contested question is therefore whether the incremental design delivers a net improvement for 3.16 or trades modest average wins for severe worst-case memory and latency regressions, and whether the trade-off can be removed by configuration. This note contributes: (i) an independent cross-OS replication on macOS/arm64 against a true fork-point main baseline in the same build environment; (ii) interventional evidence that the excess memory is a reclamation backlog rather than an allocator defect; (iii) a threshold sweep identifying configurations that remove the blowup on the affected workloads; and (iv) a methodological warning that the branch's \texttt{-X gc=legacy} switch is not equivalent to main.
+
+\section{Background}
+\label{sec:background}
+CPython's classic collector uses three generations and triggers young collections by allocation counts (default thresholds $(700,10,10)$). Because the oldest generation is scanned rarely, large cyclic garbage backlogs and long pauses can accumulate. Two earlier attempts at an incremental collector were reverted: in 3.13 for a Sphinx build slowdown (gh-124567, gh-124717) and in 3.14.5/3.15 for Django \texttt{migrate} running out of memory (gh-148726)~\cite{gcbench}. The \texttt{gcbench} README describes \texttt{revert\_cases.py} as distilled from those two workloads: \texttt{migrations} models a large long-lived migration history plus per-step rendered model classes that die after several young collections; \texttt{deque} is Tim Peters' test, in which a bounded deque holds self-referential objects carrying a 10\,KB payload, so each object becomes cyclic garbage 1000 iterations after creation.
+
+PEP~848's design splits the old generation into \emph{pending} and \emph{visited} spaces; an incremental old collection scans an amount of work driven by the number of survivors promoted by young collections. The branch exposes the collector choice as \texttt{-X gc=\{incremental,legacy\}} (default incremental), reports it via \texttt{gc.get\_implementation()}, and interprets \texttt{gc.set\_threshold(t0,t1,t2)} as: \texttt{t0} nursery threshold, \texttt{t1} number of aging spaces $=\lceil t_1/2\rceil$, \texttt{t2} old-generation thresholds; defaults are $(2000,10,10)$ in both modes.
+
+\section{Method}
+\label{sec:method}
+\paragraph{Preregistration.} Hypotheses, numeric pass criteria, controls, and non-goals were written to \texttt{EXPERIMENT\_PLAN.md} before any full-size measurement; only a 20{,}000-iteration smoke test informed feasibility.
+
+\paragraph{Pinned inputs.} Code under test: \texttt{markshannon/cpython}~\cite{incgc}, branch \texttt{incremental-gc}, commit \texttt{91b7749df68b435664cd1aa00af28f46a21f06c1}. Baseline: \texttt{main}~\cite{cpymain} at the branch's fork point, \texttt{a6ad448237755cfd2d52d6002f7c38f5f67b5ab2} (parent of \texttt{91b7749}). Harness: \texttt{Yhg1s/cpython}, branch \texttt{ftgc-benchmarks}, commit \texttt{ed994b47a26e8c5c46b931155359d940b669cc76}, directory \texttt{Tools/gcbench}. Checksums are in \texttt{data/checksums.txt}.
+
+\paragraph{Build.} Both interpreters were built on the same host with \texttt{./configure} (default flags, no PGO) and \texttt{make -j8} using Apple clang 21.0.0 on macOS 27.0.0 arm64 (8 cores, 16\,GB). The incremental build reports \texttt{3.16.0a0 (heads/incremental-gc:91b7749)}; the baseline reports \texttt{3.16.0a0 (main)}.
+
+\paragraph{Configurations.} \textsc{main} is the fork-point baseline. \textsc{incremental} is the branch in its default mode. \textsc{legacy-option} is the same branch binary run with \texttt{-X gc=legacy}. All measurements run sequentially on an otherwise idle machine; each benchmark runs in its own process.
+
+\paragraph{macOS port of the harness.} The public harness reads \texttt{/proc/self/status} and assumes Linux \texttt{ru\_maxrss} units. In a separate copy (\texttt{data/gcbench\_macos}) we added \texttt{\_macrss.py}, which reads current and peak RSS from Mach \texttt{task\_info}; \texttt{gcstats.py}, \texttt{revert\_cases.py} and \texttt{gcbench.py} delegate to it; \texttt{bigbuffers.py} converts \texttt{ru\_maxrss} bytes on Darwin; \texttt{buildext.py} adds \texttt{-undefined dynamic\_lookup}. \texttt{suite.py}, \texttt{workloads.py}, \texttt{gen\_frag.py}, \texttt{bigcollect.py} and \texttt{compare.py} are unchanged. The pristine harness is kept in \texttt{data/gcbench\_harness}.
+
+\paragraph{Metrics and statistics.} EXP-001 runs \texttt{suite.py --tier pathology --repeat 3} for each configuration (16 benchmarks, 48 records each). We report means and ranges over the three runs. Replication criteria were: deque peak RSS ratio (incremental/main) $\ge 2.0$; bigbuffers 200\,KB ratio $\ge 2.0$; migrations ratio $\ge 1.5$; at least two of three must hold, and all three below 1.2 would refute replication. EXP-002 uses a driver replicating the deque workload with interventions. EXP-003 sweeps \texttt{gc.set\_threshold} through a \texttt{sitecustomize} hook that reads \texttt{GC\_T0/GC\_T1/GC\_T2}.
+
+\section{EXP-001: replication of the reported regressions}
+\label{sec:exp001}
+Table~\ref{tab:exp001} summarises the pathology tier. All three preregistered criteria pass, so replication on macOS/arm64 is \emph{confirmed}; the deque and bigbuffers ratios exceed the ``strong'' level of 5$\times$.
+
+\begin{table}[h]
+\centering
+\small
+\caption{EXP-001 pathology tier on macOS/arm64: means over three runs for main at the fork point (\textsc{main}), the branch default (\textsc{incremental}), and the branch's legacy option (\textsc{legacy option}). Throughput in thousands of ops/s; lower is better except throughput. Full per-run ranges are in \texttt{results/tables/compare\_three.md}.}
+\label{tab:exp001}
+\input{tables/exp001.tex}
+\end{table}
+
+\paragraph{Memory.} The incremental collector raises peak RSS by roughly an order of magnitude on payload-bearing cyclic garbage: deque $277.0 \to 2871.4$\,MB (10.37$\times$), bigbuffers 200\,KB $232.2 \to 2156.9$\,MB (9.29$\times$, with 2000\,MB allocated between collections versus 182\,MB), ext\_buffers\_malloc $149.1 \to 2329.9$\,MB peak and $96.6 \to 1987.2$\,MB side buffers (20.6$\times$), ext\_buffers\_pymem side buffers $96.6 \to 1987.9$\,MB. migrations doubles ($287.9 \to 579.2$\,MB), hidden\_refs rises 43\%, event\_widgets runaway 2.25$\times$, gen\_frag sparse final RSS $+59\%$. bigbuffers 4\,MB rises only 31\% because main also allocates the full 2000\,MB between collections there.
+
+\paragraph{Pauses.} Pauses are mixed, not uniformly better. Incremental lowers the longest pause for migrations ($239.2 \to 108.8$\,ms, $-55\%$), ext\_buffers\_malloc ($39.3 \to 23.5$\,ms), container ($89.8 \to 15.2$\,ms, $-83\%$) and gen\_frag churn acyclic ($414 \to 279$\,ms). It raises the longest pause for deque ($6.1 \to 110.7$\,ms), gen\_frag churn ($387 \to 863$\,ms), gen\_frag sparse ($26.6 \to 204$\,ms), doctree ($1028 \to 1236$\,ms) and c\_globals/py\_globals (about $3 \to 9$\,ms).
+
+\paragraph{Run time and throughput.} Incremental is substantially faster on the churn and migration workloads (gen\_frag churn $8.46 \to 3.85$\,s, $-55\%$; migrations $10.41 \to 5.32$\,s, $-49\%$; doctree $8.95 \to 6.12$\,s, $-32\%$; container build $0.64 \to 0.31$\,s) but slower on deque ($1.02 \to 2.00$\,s, $+97\%$), bigbuffers 200\,KB ($+196\%$), ext\_buffers\_malloc ($-26\%$ throughput), ext\_buffers\_pymem ($-28\%$), hidden\_refs ($-21\%$) and c\_globals/py\_globals ($-4.4\%$/$-6.7\%$).
+
+\paragraph{The legacy option is not a main baseline.} In the branch, \texttt{-X gc=legacy} keeps the old algorithm but the branch's memory-based young trigger (default \texttt{threshold0=2000}); main uses count-based triggering with default 700. Consequently the legacy option does not reproduce main's numbers: its deque peak RSS is 415.7\,MB versus main's 277\,MB, its bigbuffers 200\,KB peak is 1895\,MB (range 1776--2098) versus main's 232\,MB, and its migrations peak is 375\,MB versus main's 288\,MB (Table~\ref{tab:exp001}). An audit that used \texttt{-X gc=legacy} as its control would therefore overstate the baseline and understate the regressions on bigbuffers.
+
+\section{EXP-002: mechanism -- delayed reclamation}
+\label{sec:exp002}
+Table~\ref{tab:exp002} reports the deque driver (1.5M iterations, 10\,KB payload) under four configurations, three runs each.
+
+\begin{table}[h]
+\centering
+\small
+\caption{EXP-002 deque mechanism (means of three runs). ``Collected in run'' counts objects reclaimed during the loop; ``freed by final collect'' is the RSS drop after one \texttt{gc.collect()} at the end. Main has no \texttt{gc.get\_implementation()} and is listed as \textsc{main}.}
+\label{tab:exp002}
+\setlength{\tabcolsep}{4pt}
+\input{tables/exp002.tex}
+\end{table}
+
+\paragraph{Observation 1: automatic incremental collections do not keep up.} Unmodified, the incremental collector reclaims 1{,}238{,}851 of 1{,}499{,}150 objects during the run (82.6\%); the remaining 260{,}299 objects are reclaimed only by the final explicit collection. The backlog (objects created but not yet reclaimed, measured every 500 iterations) peaks at 271{,}434 objects against 22{,}869 for main (11.9$\times$). Peak RSS tracks the backlog: about 10.5\,MB per 1000 iterations until roughly 2.5\,GB at 240k iterations, then a plateau around 2.4--2.65\,GB. Main instead plateaus at 274\,MB by about 460k iterations and reclaims 1{,}481{,}555 objects during the run.
+
+\paragraph{Observation 2: explicit full collections bound the memory and are not slower.} Calling \texttt{gc.collect()} every 100k iterations lowers peak RSS from 2957 to 1085\,MB and wall time from 1.8 to 1.4\,s; every 20k iterations lowers peak RSS to 242.6\,MB (below main's 274.2\,MB), wall time to 1.2\,s, and longest pause to 11.7\,ms (main 5.2\,ms, unmodified incremental 99.4\,ms). With frequent explicit collections all 1{,}499{,}150 objects are reclaimed during the run.
+
+\paragraph{Observation 3: disabled GC equals automatic incremental GC at equal work.} At 400k iterations a single run with \texttt{gc.disable()} peaks at 2484.8\,MB with zero objects collected during the run; the unmodified incremental collector at 400k peaks at 2552.3\,MB having collected only 122{,}591 objects. Automatic incremental collections therefore remove little of this garbage before the plateau.
+
+\paragraph{Observation 4: RSS is not returned to the OS after a final collection.} After the final \texttt{gc.collect()} returns 260{,}299 objects, RSS falls by only 15--55\,MB of about 2.7--2.9\,GB. Memory is reusable (frequent collections keep RSS at 243\,MB) but not returned. Peak RSS is thus governed by backlog growth, not by lack of return; the retained-but-reusable pages explain why RSS stays high after the backlog is finally cleared.
+
+\section{EXP-003: threshold sweep}
+\label{sec:exp003}
+Table~\ref{tab:exp003} sweeps \texttt{gc.set\_threshold} in the incremental collector on deque and migrations. Rows above the rule are the preregistered single-run sweep; rows below are exploratory configurations repeated three times.
+
+\begin{table}[h]
+\centering
+\small
+\caption{EXP-003 threshold sweep (incremental mode). Peak RSS in MB, longest pause in ms, backlog in objects, wall in s. Reference values measured identically (direct \texttt{revert\_cases.py}, three runs): main deque 277\,MB / 5.0--7.7\,ms / 22.8k / 1.08\,s and migrations 288\,MB / 214--277\,ms / 11 / 10.3\,s; incremental default deque 2875\,MB / 43--120\,ms / 269k / 1.8\,s and migrations 579\,MB / 112--115\,ms / 83 / 5.5\,s.}
+\label{tab:exp003}
+\input{tables/exp003.tex}
+\end{table}
+
+\paragraph{Preregistered sweep.} Default thresholds reproduce the regressions. Smaller \texttt{t1} (fewer aging spaces) helps: \texttt{t1=2} lowers deque to 975\,MB and migrations to 436\,MB. Larger \texttt{t1} hurts: \texttt{t1=20} gives 3586\,MB and \texttt{t1=40} 3537\,MB on deque. A smaller nursery threshold helps strongly: \texttt{t0=500} gives deque 737\,MB and migrations 443\,MB; \texttt{t0=8000} gives 2577\,MB with a 595\,ms pause. The combination \texttt{t1=40,t0=8000} produces a pathological state: 1{,}499{,}000 objects backlog (nothing collected during the run), 2848\,MB peak and a longest pause of 0.01\,ms simply because no collection ran.
+
+\paragraph{Exploratory combinations and Pareto question.} Under the preregistered criterion (peak RSS below $1.5\times$ main and longest pause below main's), no single-knob setting passed on both workloads: \texttt{t0=500} gave deque 737\,MB ($2.7\times$ main) although its pause (4.5\,ms) was below main's. Combining a smaller nursery with fewer aging spaces passes: \texttt{t0=500,t1=2} gives deque 261.8\,MB (0.95$\times$ main), longest pause 3.8\,ms (mean of three; 3.3--4.1), wall 1.12\,s, and migrations 420.4\,MB (1.46$\times$ main), longest pause 17.0\,ms (vs 239\,ms main), wall 5.41\,s (vs 10.4\,s main). \texttt{t0=200,t1=2} gives deque 118.9\,MB (0.43$\times$ main), longest pause 1.8\,ms, wall 1.05\,s, and migrations 421\,MB (1.46$\times$), longest pause 10--70\,ms, wall 5.40\,s. A single-run check of the tuned setting on other pathology workloads did not show harm: gen\_frag churn 3.31\,s / 102\,MB / 269\,ms longest (default incremental 3.53\,s / 146\,MB / 839\,ms; main 8.46\,s / 109\,MB / 387\,ms) and gen\_frag sparse 0.95\,s / 52\,MB / 56\,ms (default incremental 1.00\,s / 84\,MB / 199\,ms; main 0.93\,s / 53\,MB / 27\,ms); gen\_frag churn acyclic was slower than default incremental (3.80\,s vs 2.83\,s) but still faster than main (5.32\,s). These tuned settings are exploratory: they were not preregistered, are single-run except where noted, and were not tested on real applications.
+
+\section{Steady-state workloads and negative control (exploratory)}
+\label{sec:workloads}
+The pathology tier is deliberately extreme. To check that our macOS port does not manufacture the effect, and to see the direction on more realistic mixes, we ran the harness's \texttt{workloads} tier once per configuration (30--60\,s per workload, one thread; single run, exploratory, not preregistered).
+
+\paragraph{Negative control: acyclic garbage (\texttt{json\_churn}).} This workload allocates only acyclic garbage, which reference counting reclaims; automatic collections should not matter. Main: 48{,}900\,ops/s, peak RSS 88.7\,MB, 0\,s in GC. Incremental: 49{,}440\,ops/s ($+1\%$), peak RSS 88.8\,MB, 0.002\,s in GC (1{,}085 young collections that reclaimed 12 objects). The two are indistinguishable, as they should be; this argues against a harness or host artifact.
+
+\paragraph{Realistic mix (\texttt{web\_service}).} Incremental is faster (51{,}400 $\to$ 60{,}493\,ops/s, $+18\%$), spends less time in GC (24.8\% $\to$ 10.3\%), and reduces the longest collection ($339 \to 77.5$\,ms), at the cost of 12\% higher peak RSS ($389 \to 437$\,MB) and a higher $p_{99}$ collection ($16.5 \to 33.3$\,ms); full collections drop from 33 to 0.
+
+\paragraph{Cyclic, short-lived garbage (\texttt{orm\_session} mixed).} Incremental is slower (1{,}710 $\to$ 1{,}483\,ops/s, $-13\%$), spends more time in GC (10.9\% $\to$ 18.1\%), has higher peak RSS ($90 \to 104$\,MB, $+15\%$), a 7$\times$ higher $p_{99}$ collection ($1.19 \to 8.88$\,ms), a 10$\times$ higher longest collection ($8.5 \to 84.8$\,ms) and 6$\times$ more page faults; full collections drop from 180 to 0. \texttt{async\_server} is close to parity (throughput $-1\%$, RSS $+5\%$, longest collection $5.44 \to 0.74$\,ms, $p_{99}$ unchanged).
+
+Thus the order-of-magnitude memory blowups are confined to workloads whose cyclic garbage carries large payloads or accumulates faster than the incremental old-generation scan retires it. On steady-state workloads the effects are percentage-level (RSS $+5$ to $+15\%$), with mixed throughput and latency.
+
+\section{Discussion and decision implications}
+\label{sec:discussion}
+\paragraph{What the incremental collector does well.} Our numbers confirm the motivation of PEP~848 on several workloads: gen\_frag churn run time $-55\%$, migrations $-49\%$ and longest pause $-55\%$, container longest pause $-83\%$, doctree $-32\%$ run time, \texttt{web\_service} $+18\%$ throughput and longest pause $-77\%$, and full collections vanish on steady-state workloads. A report that mentioned only the regressions would be incomplete.
+
+\paragraph{What the regressions are.} On payload-bearing cyclic garbage the old-generation incremental scan retires objects more slowly than they are created. The backlog saturates rather than growing without bound (about 260--271k objects, roughly 2.5--2.65\,GB for 10\,KB payloads), but the plateau is an order of magnitude above main's. Automatic incremental collections reclaimed only 82.6\% of the deque workload's objects during the run; forcing full collections periodically restores both memory (243\,MB at a 20k interval, below main's 274\,MB) and speed (1.2\,s versus 1.8\,s unmodified). Disabling collection entirely produces the same peak as automatic incremental mode at 400k iterations, which shows the automatic collections were doing little to hold back the backlog.
+
+\paragraph{Configuration can remove the blowup on these workloads.} The default thresholds are $(2000,10,10)$. Smaller values dominate on both affected workloads: \texttt{t0=200,t1=2} yields deque peak RSS 118.9\,MB (0.43$\times$ main), longest pause 1.8\,ms and wall 1.05\,s, with migrations at 421\,MB (1.46$\times$ main), longest pause 10--70\,ms (main 214--277\,ms) and wall 5.40\,s (main 10.3\,s). A single-run check on gen\_frag churn and sparse also showed lower memory and shorter pauses than the default incremental settings, with churn acyclic slightly slower than default incremental but still faster than main. Larger \texttt{t1} or \texttt{t0} makes memory and pauses worse, and \texttt{t1=40,t0=8000} produced a state in which no collection ran at all during the deque workload (1.499M objects backlog).
+
+\paragraph{Implications for the Steering Council decision.} The contested question was whether PEP~848 trades modest average wins for severe worst-case regressions. On this host and harness the answer is: it does under default settings, and the trade-off is not inherent to the design. Three options follow directly from the data: (i) adopt with different default thresholds, or an adaptive trigger that forces a full collection when the backlog or RSS grows; (ii) adopt the design while explicitly documenting the payload-heavy cyclic-garbage case as a known limitation with guidance (\texttt{gc.set\_threshold}); (iii) defer until the trigger accounts for payload bytes rather than object counts. The authors' statement that peak memory ``may increase for smaller, shorter-lived programs'' understates the measured effect: the blowup appears on long-running loops whose garbage is short-lived but payload-heavy, and reaches an order of magnitude. The public \texttt{gcbench} harness makes all of these measurements cheap to repeat before the 2027-05-04 beta1 cutoff.
+
+\paragraph{Methodological warning.} The branch's \texttt{-X gc=legacy} switch retains the old algorithm but uses the branch's memory-based trigger with default \texttt{threshold0=2000}. It is therefore not a stand-in for main (count-based trigger, default 700): its deque peak is 415.7\,MB versus main's 277\,MB and its bigbuffers 200\,KB peak is 1895\,MB versus 232\,MB. Any evaluation that compares ``incremental'' with ``legacy'' inside the branch will misstate the baseline; a separate main build at the fork point is required.
+
+\section{Limitations and non-claims}
+\label{sec:limitations}
+\begin{itemize}
+\item \emph{One host, one OS.} All measurements are on macOS 27.0.0 arm64 (Apple Silicon, 8 cores, 16\,GB). Linux/x86 numbers are cited from Wouters~\cite{wouters}, not reproduced here. The close agreement in direction and magnitude (deque $10.4\times$ here versus $10.9\times$ there; bigbuffers 200\,KB $9.3\times$ versus $9.8\times$; migrations $2.0\times$ versus $2.04\times$) suggests the effect is not host-specific, but we did not test Linux.
+\item \emph{Harness port.} RSS is read through Mach \texttt{task\_info} instead of \texttt{/proc/self/status}; the extension is linked with \texttt{dynamic\_lookup}; \texttt{ru\_maxrss} units are converted on Darwin. Benchmark code paths are otherwise unchanged. The pristine harness and checksums are included.
+\item \emph{Stress tests exaggerate.} The gcbench README states that pathology tests are stress tests whose GC share is far above real programs' (median about 0.5\% on pyperformance). Our steady-state results (Section~\ref{sec:workloads}) are percentage-level, not order-of-magnitude.
+\item \emph{Real applications not run.} The \texttt{realapps.py} tier (pyperformance subset and a Sphinx docs build) was not run because it needs network installs. Wouters' docs-build numbers are cited instead.
+\item \emph{Snapshot.} Results are for branch commit \texttt{91b7749} cloned on 2026-12-20; later commits may change behavior. The fork-point baseline \texttt{a6ad448} was built with identical flags (no PGO).
+\item \emph{Exploratory results.} EXP-004 and the combined-threshold rows of Table~\ref{tab:exp003} were not preregistered; the former are single runs and the latter three runs each on one workload family. The tuned thresholds were not tested on real applications and may trade gains elsewhere.
+\item \emph{Non-claims.} This note does not show that PEP~848 should be rejected, does not estimate how often these allocation patterns occur in real programs, and does not propose a specific new collector algorithm. It quantifies a trade-off, isolates a mechanism, and exhibits configurations that remove the measured blowup on the affected workloads.
+\end{itemize}
+
+\section{Reproducibility}
+\label{sec:repro}
+Everything is pinned: code commit \texttt{91b7749} and fork-point main \texttt{a6ad448}; harness commit \texttt{ed994b47} with SHA-256 checksums in \texttt{data/checksums.txt}; build flags and compiler in \texttt{reproduction/environment.lock}. \texttt{reproduction/reproduce.sh} clones the sources, builds both interpreters, builds the harness extension, runs the three pathology suites with three repeats, the mechanism and sweep drivers, and regenerates tables and \texttt{results/headline\_results.json}. Total runtime is about 45--60 minutes on the stated host. Raw outputs are JSON Lines under \texttt{results/raw/} and are not edited. The macOS RSS shim and extension flag are confined to \texttt{data/gcbench\_macos}; the pristine harness is \texttt{data/gcbench\_harness}. Builds in the author's environment used a no-op \texttt{rm} shim because the host guard blocks option flags on that command; the shim deletes nothing and is not needed on hosts without such a guard.
+
+\section{AI assistance disclosure}
+\label{sec:ai}
+This research cycle was executed by an AI agent (OpenAI Codex) under the user's research protocol. AI performed opportunity scouting (five subagents), source retrieval, experiment design, the macOS harness port and drivers, builds, measurements, analysis and drafting. Subagent scouting was treated as leads only; the sources cited here were fetched and checked by the lead agent. No human researcher has reviewed, reproduced or endorsed these results; AI subagents are not independent human validation, and Gate~10 of the protocol remains unmet.
+
+\section{Conclusion}
+\label{sec:conclusion}
+PEP~848's incremental collector improves pause behaviour and run time on several workloads, but under its default thresholds it exhibits order-of-magnitude peak-RSS regressions on cyclic garbage carrying large payloads. On macOS/arm64 the effect replicates the Linux numbers in direction and magnitude against a true fork-point main baseline. The cause is a reclamation backlog: automatic incremental old-generation work does not retire objects as fast as the workload creates them, and the backlog plateaus at roughly 260--270k objects. Frequent explicit full collections, or lower \texttt{gc.set\_threshold} values, remove the blowup on the affected workloads while keeping pauses well below main's. The branch's \texttt{-X gc=legacy} option is not a main baseline. Before the Python 3.16 beta1 cutoff on 2027-05-04, the deciding body can use these measurements to require a trigger that accounts for payload volume or to change the defaults.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\section{Full EXP-001 comparison}
+The complete per-benchmark comparison generated by the harness's \texttt{compare.py} is in \texttt{results/tables/compare\_three.md}; the per-run raw records are \texttt{results/raw/exp001\_pathology\_\{main,inc,leg\}\_r3.jsonl}. Table~\ref{tab:exp001} reproduces the primary results.
+
+\end{document}

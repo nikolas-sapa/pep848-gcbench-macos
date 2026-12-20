@@ -1,0 +1,2 @@
+#!/bin/bash
+exec /Users/nikolassapalidis/Documents/Codex/2026-12-20/new-chat-2/work/research/2026-12-20-live-clock/worktrees/incgc_main/python.exe "$@"
