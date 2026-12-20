@@ -31,3 +31,9 @@ Staging copy: work/publish/pep848-gcbench-macos/ (and outputs/).
 
 ## Blockers
 Gate 10 independent human validation not obtained.
+
+## Round 2 (2026-12-20, after publication)
+- Published round-1 result with user approval: https://github.com/nikolas-sapa/pep848-gcbench-macos , Pages https://nikolas-sapa.github.io/pep848-gcbench-macos/ , release v1.0.0 (verified live).
+- Launched five fresh scouts (standards/regulatory; crypto/protocols; AI eval/scientific integrity; systems/PL; wildcard). 60 new dossiers (total 126 candidates).
+- NEXT TARGET selected: S7-01 TRIKE near-codeword failure attack on submitted TRIKE-2 (ICCS NGCC round 1, June 2027 target). See NEXT_TARGET.md. Register: CANDIDATES_ROUND2.md.
+- Runners-up: C9-01 C++26 contracts GCC conservative-IPA tax; W2-01 SAT 2027 LymphoSAT; C6-01 ONS TLFS; C6-02 Census 2030 DA.

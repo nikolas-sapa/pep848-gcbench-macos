@@ -1,0 +1,422 @@
+[
+ [
+  "W2-01",
+  "scout10_wildcard.md",
+  "Does LymphoSAT AI-track win demonstrate general LLM-generated SAT capability, or mostly recognition of benchmark families present in its training database?",
+  "proposal submission 2027-01-08; notification of decisions 2027-01-29; SAT 2027 Barcelona 2027-07-05 to 07-09 (workshops 07-05/06, main conference 07-07 to 09). Exact SAT Competition 2027 rules and deadlines not yet published.",
+  "confirmed for SAT 2027 conference and proposal dates; estimated for competition approval and competition dates."
+ ],
+ [
+  "W2-02",
+  "scout10_wildcard.md",
+  "Does the DESI preference for evolving dark energy survive independent likelihood and supernova-calibration stress tests and persist in DR3?",
+  "2027 for first full five-year results (expected); exact date not announced. DR3 public release timing not verified.",
+  "estimated."
+ ],
+ [
+  "W2-03",
+  "scout10_wildcard.md",
+  "Do index-prefetching speedups of 2.6x to 32.9x hold against the plan PostgreSQL actually chooses, and under cached or default-concurrency workloads?",
+  "PG20-4 runs 2027-01-01 to 2027-01-31; PG20-Final open for submission 2027-01-01 to 2027-02-28, runs 2027-03-01 to 2027-03-31; PostgreSQL 20 planned for September 2027.",
+  "confirmed."
+ ],
+ [
+  "W2-04",
+  "scout10_wildcard.md",
+  "Is CVE-2026-121481 a critical remotely reachable OpenSSL overflow or a Low-severity caller-misuse bug?",
+  "none located. Record already updated 2026-11-30. No dated future action found.",
+  "unverified."
+ ],
+ [
+  "W2-05",
+  "scout10_wildcard.md",
+  "Can computational and LLM methods forecast unseen social-science RCT effect sizes from pre-analysis plans and beat transparent baselines?",
+  "tournament opens December 2026; submission deadline March 2027; multi-round resolution Mar-Dec 2027; Round 1 May 2027, Round 2 August 2027, Round 3 November 2027; winners January 2028. Site says dates indicative and subject to change.",
+  "provisional dates confirmed on primary page; final award falls January 2028, outside 12-month window, but three scored decisions fall within 2027."
+ ],
+ [
+  "W2-06",
+  "scout10_wildcard.md",
+  "Does the CASP17 multimer leaderboard and StoiAgent 75% top-1 stoichiometry accuracy demonstrate generalizable complex prediction, or reflect retrospective target composition and system imbalance?",
+  "results live 2026-11-29; conference 2026-12-01 to 12-04 already held. Assessment papers expected 2027, exact date not announced.",
+  "confirmed for results/conference; estimated for 2027 papers."
+ ],
+ [
+  "W2-07",
+  "scout10_wildcard.md",
+  "Can current short- and long-read methods recover strain-level taxonomic profiles in longitudinal human gut samples with novel genomes?",
+  "submission deadline 2027-01-31 confirmed; results/publication later in 2027 estimated.",
+  "confirmed deadline; estimated results date."
+ ],
+ [
+  "W2-08",
+  "scout10_wildcard.md",
+  "Do Metaculus community forecasts add accuracy beyond CDC FluSight statistical ensembles for 2026/27 seasonal influenza?",
+  "cutoff June 1, 2027 confirmed in indexed tournament rules; final scoring and awards later in 2027, exact date unverified.",
+  "confirmed cutoff from indexed primary; estimated scoring date."
+ ],
+ [
+  "W2-09",
+  "scout10_wildcard.md",
+  "Do models predicting held-out cell-map measurements from public perturbational transcriptomics and imaging generalize across cell states and cell lines?",
+  "final testing ends 2027-02-01 confirmed in indexed sources; results later in 2027 estimated.",
+  "confirmed cutoff from indexed primary; estimated results."
+ ],
+ [
+  "W2-10",
+  "scout10_wildcard.md",
+  "Do independently kernel-checked 41 Lean statements faithfully express the announced mathematical results, and are the proofs genuinely new?",
+  "none dated. Verification page already published 2026-12-16. Any peer review date unknown.",
+  "speculative for any decision; confirmed for verification page update."
+ ],
+ [
+  "W2-11",
+  "scout10_wildcard.md",
+  "Universe-level confusion in Lean Bool.true fast-path yields zero-axiom proof of False in empty environments",
+  "closed 2026-12-15; v4.37.1 released 2026-12-17. No future decision needed.",
+  "confirmed."
+ ],
+ [
+  "W2-12",
+  "scout10_wildcard.md",
+  "Does the Linux kernel CNA rapid CVE assignment measure actionable vulnerability risk, or overcount low-reachability bugfixes and AI-assisted reports?",
+  "none located.",
+  "unverified."
+ ],
+ [
+  "C6-01",
+  "scout6_standards.md",
+  "Can the Transformed Labour Force Survey replace the LFS in July 2027 without a measurable discontinuity or unresolved non-response bias?",
+  "January 2027 progress check; detailed transition plan and criteria for the July decision published Q1 2027; July 2027 readiness decision by the UK Statistics Authority Board; headline transition targeted November 2027 subject to a positive decision.",
+  "Confirmed target dates in ONS November 2026 article: progress check January 2027, criteria Q1 2027, readiness decision July 2027, headline target November 2027. Outcome not assured; ONS says timing remains data-guided."
+ ],
+ [
+  "C6-02",
+  "scout6_standards.md",
+  "Can coarsening and suppression alone satisfy Title 13 confidentiality and 2030 small-area accuracy without noise infusion?",
+  "Demonstration data product mid-2027 confirmed. DSEP final system selection shown as 2027-2028 in Census planning timeline; applied to 2028 Census Test. Exact DSEP vote date not published.",
+  "Mid-2027 demo confirmed. Final selection estimated 2027-2028, not confirmed to occur by 2027-12-20."
+ ],
+ [
+  "C6-03",
+  "scout6_standards.md",
+  "Does facial age estimation with a challenge age meet the UK's highly effective standard at the 16 age gate?",
+  "Consultation closes 2027-01-27 at 17:00. Final guidance targeted Spring 2027. Regulations intended in force 2027-05-26, subject to parliamentary approval. Large in-scope services notify by 2027-04-29; Ofcom publishes notified-services list by 2027-05-07.",
+  "Confirmed consultation close and published Spring 2027 target; exact final guidance date not fixed. Duties depend on parliamentary approval."
+ ],
+ [
+  "C6-04",
+  "scout6_standards.md",
+  "Can Connecticut's February 2027 ballot-comparison RLA pilot handle cross-endorsed contests with ES&S cast-vote records at the 5% risk limit?",
+  "Pilot February 2027, auditing November 2026 state elections. Statute requires SOTS procedures by 2027-01-01. Actual pilot dates and contest selections not confirmed in a fetched SOTS notice.",
+  "February 2027 from UConn VoTeR public page. Statute effective date 2027-01-01 confirmed. SOTS-specific schedule unverified."
+ ],
+ [
+  "C6-05",
+  "scout6_standards.md",
+  "Does Study 206-RWE provide substantial evidence for troriluzole in spinocerebellar ataxia before the February 2027 FDA advisory vote?",
+  "2027-02-08, 8:30 a.m. to 4:00 p.m. ET. Docket FDA-2026-N-15118, comments close 2027-02-01.",
+  "Confirmed in FDA meeting page and Federal Register notice."
+ ],
+ [
+  "C6-06",
+  "scout6_standards.md",
+  "Do VLN King and VLN Menthol King still meet the modified-risk statutory standard at renewal?",
+  "2027-01-21, 9:00 a.m. to 4:30 p.m. ET. Docket FDA-2026-N-13368.",
+  "Confirmed in FDA meeting page and Federal Register notice."
+ ],
+ [
+  "C6-07",
+  "scout6_standards.md",
+  "Is the changed hepatitis B birth-dose recommendation supported by the quantitative benefit-risk evidence before ACIP's February 2027 meeting?",
+  "February 24-26, 2027 scheduled. June 23-25 and October 20-22 also listed. 2027 agendas not posted.",
+  "Meeting dates confirmed on CDC page updated 2026-10-09. Agenda and occurrence uncertain because all 2026 meetings were cancelled and litigation continues."
+ ],
+ [
+  "C6-08",
+  "scout6_standards.md",
+  "Do gradual-overflow formats deliver tapered accuracy at near-zero hardware cost and should P3109 adopt them before its PAR expires?",
+  "PAR expires 2027-12-31. SASB approved extension 2025-06-19. Actual working-group ballot or SASB approval date not verified.",
+  "PAR expiry confirmed. Ballot and decision date estimated/unverified. Expiry is an administrative deadline, not evidence of a contested vote."
+ ],
+ [
+  "C6-09",
+  "scout6_standards.md",
+  "Do Region 2 EPFD limits protect GSO networks in Regions 1 and 3 at 17.3-17.7 GHz without unduly constraining non-GSO FSS?",
+  "WRC-27, 2027-10-18 to 2027-11-12, Shanghai, China.",
+  "Confirmed on official ITU WRC-27 page. Outcome uncertain."
+ ],
+ [
+  "C6-10",
+  "scout6_standards.md",
+  "Equal split or all to 2027? EPA's additional 770 million RIN reallocation and the RFS compliance burden",
+  "Final rule expected in 2027, estimated. No confirmed final action date verified. Comments closed 2026-12-04. EPA says it will endeavour to work quickly and discusses possible 2027 finalisation. Existing 2026 compliance reporting deadline is 2027-03-31 and may be extended.",
+  "Estimated. Proposed rule confirmed. Final rule expected by 2027-12-20 but not scheduled in a verified source."
+ ],
+ [
+  "C6-11",
+  "scout6_standards.md",
+  "Does the AI Act's 10^25 FLOP systemic-risk presumption remain calibrated for December 2027?",
+  "2027-12-02 for Annex III high-risk obligations confirmed. Possible delegated act date unknown and not verified. No 2027 threshold decision clock.",
+  "Application date confirmed. Threshold-review date not scheduled in fetched sources. Treat G0 as failing the strict decision-on-claim test."
+ ],
+ [
+  "C6-12",
+  "scout6_standards.md",
+  "Does satellite availability change the FCC's Section 706 finding that advanced telecommunications is deployed reasonably and timely?",
+  "Next annual report expected in 2027, estimated. 2026 report adopted 2026-08-13. No 2027 adoption date verified.",
+  "Estimated from annual statutory cadence. Prior report date confirmed. G0 not strict."
+ ],
+ [
+  "S7-01",
+  "scout7_crypto2.md",
+  "Does near-codeword leakage break TRIKE-2 within the NGCC 2^80 chosen-ciphertext budget?",
+  "First-round evaluation expected completed by June 2027. No exact day.",
+  "Official target, not a guaranteed ruling date. Inside 12 months on the published plan."
+ ],
+ [
+  "S7-02",
+  "scout7_crypto2.md",
+  "Would PQ Orbit's 6,144-seat core actually preserve Ethereum's slashable economic finality?",
+  "ACDC #194 is listed for 2026-12-22; pq.ethereum.org targets Izar in Q1/Q2 2027 and says PQ Gasper or PQ Orbit is TBD. No binding fork date or scheduled architecture vote verified.",
+  "Target plus imminent working call; architecture decision plausibly inside H1 2027, not committed to a specific ballot date."
+ ],
+ [
+  "S7-03",
+  "scout7_crypto2.md",
+  "How much relative harm does BBRv3 do to Reno/CUBIC, and in which network regimes?",
+  "No WGLC date verified. Minutes say move toward WGLC; draft expires 2027-05-06. Expiry is not a decision deadline.",
+  "Likely inside 12 months but not dated. Do not count as a hard clock."
+ ],
+ [
+  "S7-04",
+  "scout7_crypto2.md",
+  "Does Ostuzzi's geometric forgery really put MAYO2 three bits below NIST Level I?",
+  "Round 3 announced 2026-05-14 and expected to last approximately two years, implying final selection around mid-2028. No interim tweak deadline verified.",
+  "Final decision outside 12 months. The 7th PQC conference in spring/summer 2027 is a checkpoint, not the decision."
+ ],
+ [
+  "S7-05",
+  "scout7_crypto2.md",
+  "Do December 2026 root-finding and ordering speedups push the p^(1/3) EndRing attack below SQIsign v3.0 Level-I security?",
+  "Same approximately-two-year NIST Round-3 clock, final around 2028; no parameter-response deadline found.",
+  "Final decision outside 12 months. No dated interim action verified."
+ ],
+ [
+  "S7-06",
+  "scout7_crypto2.md",
+  "Are Li-Tao conditional divided-power reductions real for submitted UOV, MAYO and SNOVA sets?",
+  "NIST Round-3 final evaluation around 2028; no interim deadline verified.",
+  "Outside 12 months."
+ ],
+ [
+  "S7-07",
+  "scout7_crypto2.md",
+  "Does the up-to-61-bit Li-Tao reduction hit any main MAYO or QR-UOV submission row?",
+  "Approximately 2028, outside 12 months; 2027 conference is only a checkpoint.",
+  "Final outside; no interim date verified."
+ ],
+ [
+  "S7-08",
+  "scout7_crypto2.md",
+  "How many publicly trusted certificates still chain to a P-256 CA key on the 2027-03-15 cutoff?",
+  "2027-03-15 00:00:00 UTC as announced 2026-12-03; Chrome warns the date could move earlier. Inside 12 months.",
+  "High for the stated cutoff; direction of any change is earlier, not later."
+ ],
+ [
+  "S7-09",
+  "scout7_crypto2.md",
+  "Do Chrome Q1-2027 CT-operator MTC cosigners provide independent split-view detection?",
+  "Phase 2 Q1 2027; onboarding requirements to be finalized early in Phase 2. Phase 3 Q3 2027.",
+  "Public target, inside 12 months; exact requirement publication date not fixed."
+ ],
+ [
+  "S7-10",
+  "scout7_crypto2.md",
+  "Does ASPA validation algorithm contradict its preprocessing and mitigation rules for malformed AS_PATHs?",
+  "No telechat date listed; IESG Evaluation as of 2026-12-20. Likely weeks/months, but no dated commitment.",
+  "Likely inside 12 months, not fixed."
+ ],
+ [
+  "S7-11",
+  "scout7_crypto2.md",
+  "Can seeded CG/CK hybrid KEMs claim standard-model LEAK-BIND after the CFRG last-call finding?",
+  "Focused evaluation active; draft expires 2027-01-07. No exact ruling date verified; likely before IETF 128 or shortly after.",
+  "Short active clock, estimated."
+ ],
+ [
+  "S7-12",
+  "scout7_crypto2.md",
+  "Which distinct Prio3 parameter pairs accept the same report encoding?",
+  "IRSG poll due 2026-11-01 and overdue as of 2026-12-20. Resolution expected days/weeks; inside 12 months if the poll closes.",
+  "Poll overdue and imminent; exact ruling date unknown."
+ ],
+ [
+  "S8-01",
+  "scout8_aieval2.md",
+  "Does ForecastBench's market-anchored difficulty adjustment choose the best live forecaster?",
+  "Nightly refresh; next scheduled 2026-12-21 00:00 UTC. Processed archive last modified 2026-12-20 08:58 UTC.",
+  "confirmed cadence; methodology-change date unannounced"
+ ],
+ [
+  "S8-02",
+  "scout8_aieval2.md",
+  "Which AI4Sci-Bench leaderboard is current, and what do its flagged passes do to the ranks?",
+  "Rolling. Live Space data says updated 2026-12-19; Space repository modified 2026-12-20 14:18 UTC. Next refresh unannounced.",
+  "confirmed recent update; policy-change date unannounced"
+ ],
+ [
+  "S8-03",
+  "scout8_aieval2.md",
+  "Do all 69 ParseBench-2 leaderboard rows reproduce from the newly released outputs?",
+  "Rolling pull-request and re-score process. Results dataset last modified 2026-12-15; mapping file current on 2026-12-20. Next leaderboard merge unannounced.",
+  "confirmed recent data release; next decision unannounced"
+ ],
+ [
+  "S8-04",
+  "scout8_aieval2.md",
+  "UA-Legal-Bench: correcting a published leaderboard from its own 186,087 predictions",
+  "\u201cCorrected v2 ... in preparation\u201d; no posted date. arXiv showed only the 2026-05-27 v1 on 2026-12-20.",
+  "unannounced"
+ ],
+ [
+  "S8-05",
+  "scout8_aieval2.md",
+  "GDPx's mean of three attempts: what do public rollouts reveal about censoring and all-or-nothing variance?",
+  "Rolling leaderboard updates. Changelog shows entries on 2026-12-15 and 2026-12-18; next update unannounced.",
+  "confirmed cadence from changelog; next date unannounced"
+ ],
+ [
+  "S8-06",
+  "scout8_aieval2.md",
+  "Is SWE-Bench Pro V2's public-private gap training-time exposure, recall, or an unmatched-difficulty inference?",
+  "Rolling leaderboard refresh; V2 release metadata shows 2026-09-22. No next decision date located.",
+  "confirmed V2 release; next decision unannounced"
+ ],
+ [
+  "S8-07",
+  "scout8_aieval2.md",
+  "How much of RTEB's Borda ranking is task coverage rather than retrieval quality?",
+  "Rolling leaderboard refresh; MTEB results dataset modified 2026-12-18. No fixed methodology decision date located.",
+  "confirmed recent artifact update; decision date unannounced"
+ ],
+ [
+  "S8-08",
+  "scout8_aieval2.md",
+  "Does a 0.997 global rank correlation really show contamination rarely reorders leaderboards?",
+  "No revision or adoption date located. arXiv v1 submitted 2026-07-05; repository pushed 2026-07-05.",
+  "unannounced"
+ ],
+ [
+  "S8-09",
+  "scout8_aieval2.md",
+  "Inspect AI's Unicode-digit bug: how much real benchmark score can a documented `math()` mismatch move?",
+  "Next patch release. 0.3.297 released 2026-12-09; 0.3.298 released 2026-12-16. PR open on 2026-12-20; exact merge date unannounced.",
+  "confirmed release cadence; merge date unannounced"
+ ],
+ [
+  "S8-10",
+  "scout8_aieval2.md",
+  "Does speculative reward hacking among full-credit DeepSWE rollouts change model ranks?",
+  "Rolling model additions and benchmark versions. Site says v1.1 updated 2026-09-22; next update unannounced.",
+  "confirmed current release; next decision unannounced"
+ ],
+ [
+  "S8-11",
+  "scout8_aieval2.md",
+  "Known-defect shipping in NVIDIA Open-SWE-Traces: prevalence and harness bias among resolved trajectories",
+  "Releases occurred June, August, September, and 2026-10-26 for v2.0. Next version unannounced.",
+  "confirmed release history; next date unannounced"
+ ],
+ [
+  "S8-12",
+  "scout8_aieval2.md",
+  "AutomationBench 1.5's silent pass^5 changes cannot be recomputed from its public set",
+  "Scores changed between 2026-12-10 and 2026-12-11. Official repository updated 2026-12-15. Next leaderboard revision unannounced.",
+  "confirmed change window; decision date unannounced"
+ ],
+ [
+  "C9-01",
+  "scout9_systems2.md",
+  "C++26 contracts: does nonthrowing enforcement really have zero binary and runtime cost under the only shipping implementation?",
+  "Second DIS ballot starts later in December 2026; close expected about February 2027 (estimated; exact closing date not verified).",
+  "ballot start confirmed; close estimated."
+ ],
+ [
+  "C9-02",
+  "scout9_systems2.md",
+  "IEEE P3109 binary8 versus OCP MX E4M3: interchangeable codes or different numbers?",
+  "Outer PAR expiry 2027-12-31; actual ballot start and approval date unverified.",
+  "outer deadline confirmed; ballot timing unverified."
+ ],
+ [
+  "C9-03",
+  "scout9_systems2.md",
+  "Valhalla value objects: guaranteed allocation and locality win, or context-dependent regression?",
+  "JDK 28 General Availability 2027-03-09; Rampdown One began 2026-12-03 and feature set is frozen.",
+  "confirmed schedule; technical verdict timing estimated."
+ ],
+ [
+  "C9-04",
+  "scout9_systems2.md",
+  "ZGC adaptive heap: do the almost-40% startup and almost-90% warmup gains survive baseline reconciliation?",
+  "JDK 28 GA 2027-03-09.",
+  "confirmed."
+ ],
+ [
+  "C9-05",
+  "scout9_systems2.md",
+  "Leyden AOT cache: do 65-80% startup gains survive workload drift and production mismatch?",
+  "JDK 28 GA 2027-03-09.",
+  "confirmed."
+ ],
+ [
+  "C9-06",
+  "scout9_systems2.md",
+  "DuckDB 2.0 recursive CTE rewrite: 42.6x broad traversal win versus 81x selective-frontier regression",
+  "Rolling, no published SLA. 2.0 shipped 2026-10-21, 2.0.1 on 2026-11-20; issue was still open and reproduced when accessed 2026-12-20. Expected triage by 2027-06-30 is estimated only.",
+  "estimated, no confirmed fix date."
+ ],
+ [
+  "C9-07",
+  "scout9_systems2.md",
+  "ClickBench's three-iteration hot metric measures JVM warmup noise, not steady-state engine speed",
+  "Rolling, no published SLA; issue updated 2026-10-06 and still open on access. Expected by 2027-06-30 estimated only.",
+  "estimated, no confirmed decision."
+ ],
+ [
+  "C9-08",
+  "scout9_systems2.md",
+  "LLM-VeriOpt: Alive2 approval does not guarantee correct loop rewrites",
+  "AAAI-27 is 2027-02-16 to23; critique accepted to an AICS workshop, exact workshop day unverified. No correction deadline found.",
+  "conference dates confirmed; technical response timing unverified."
+ ],
+ [
+  "C9-09",
+  "scout9_systems2.md",
+  "Pluto 0.13.1 still miscompiles13 of99 PolyBench cases, PolCert catches them",
+  "Rolling; no public commitment or SLA. arXiv preprint submitted2026-12-04; expected acknowledgement by2027-06-30 estimated only.",
+  "unverified timing."
+ ],
+ [
+  "C9-10",
+  "scout9_systems2.md",
+  "MaxSim CPU kernels: faster int4 reranking loses up to21% nDCG@10 and libraries compute different functions",
+  "Rolling, no confirmed decision date; expected maintainer triage by2027-06-30 estimated only.",
+  "unverified timing."
+ ],
+ [
+  "C9-11",
+  "scout9_systems2.md",
+  "Errpedia: every tested exact k-NN configuration returns mathematically wrong top-10 on some applicable query",
+  "Rolling, no central date; expected triage by2027-06-30 estimated only.",
+  "unverified timing."
+ ],
+ [
+  "C9-12",
+  "scout9_systems2.md",
+  "TC39 fused multiply-add: hardware accuracy and speed versus slow portable fallback",
+  "Next meeting2027-02-01 to04, confirmed. Proposal advancement deadline2027-01-22. No FMA vote was listed on the fetched agenda; specific action unverified.",
+  "meeting dates confirmed; vote not tabled."
+ ]
+]
