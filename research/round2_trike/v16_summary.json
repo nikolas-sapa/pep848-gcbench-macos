@@ -1,0 +1,58 @@
+{
+ "v16": [
+  {
+   "set": "TRIKE-1",
+   "spec_model_log2": -174.4,
+   "target_log2": -128,
+   "claimed_paper_log2": -53.72,
+   "measured_lower_bound_log2": -53.4,
+   "measured_minus_claimed_bits": 0.32,
+   "above_target_bits": 74.6,
+   "expected_failures_2pow80_log2": 26.6,
+   "queries_for_one_failure_log2": 53.4,
+   "queries_for_2p13p2_failures_log2": 66.6
+  },
+  {
+   "set": "TRIKE-5",
+   "spec_model_log2": -271.58,
+   "target_log2": -256,
+   "claimed_paper_log2": -148.12,
+   "measured_lower_bound_log2": -129.15,
+   "measured_minus_claimed_bits": 18.97,
+   "above_target_bits": 126.8,
+   "expected_failures_2pow80_log2": -49.2,
+   "queries_for_one_failure_log2": 129.15,
+   "queries_for_2p13p2_failures_log2": 142.35
+  },
+  {
+   "set": "TRIKE-7",
+   "spec_model_log2": -393.3,
+   "target_log2": -384,
+   "claimed_paper_log2": -221.1,
+   "measured_lower_bound_log2": -221.83,
+   "measured_minus_claimed_bits": -0.73,
+   "above_target_bits": 162.2,
+   "expected_failures_2pow80_log2": -141.8,
+   "queries_for_one_failure_log2": 221.83,
+   "queries_for_2p13p2_failures_log2": 235.03
+  },
+  {
+   "set": "TRIKE-9",
+   "spec_model_log2": -560.01,
+   "target_log2": -512,
+   "claimed_paper_log2": -319.48,
+   "measured_lower_bound_log2": -323.84,
+   "measured_minus_claimed_bits": -4.36,
+   "above_target_bits": 188.2,
+   "expected_failures_2pow80_log2": -243.8,
+   "queries_for_one_failure_log2": 323.84,
+   "queries_for_2p13p2_failures_log2": 337.04
+  }
+ ],
+ "submitted_trike2": {
+  "set": "TRIKE-2 (submitted set)",
+  "measured_lower_bound_log2": -74.8,
+  "expected_failures_2pow80_log2": 5.2,
+  "note": "reproduced ngcc.dev kem-36-12 with unmodified harness"
+ }
+}
